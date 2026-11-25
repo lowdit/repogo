@@ -27,3 +27,5 @@
 [params.lowdit.models.publisher]
   home = "home/publisher.html"
   sheet = "publisher"
+  gallerySort = "date"       # catalogue : parutions récentes d'abord
+  gallerySummary = false

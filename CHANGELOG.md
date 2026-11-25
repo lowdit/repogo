@@ -9,6 +9,10 @@ reçoivent les sites qui suivent `main`. Politique :
 
 ### Cassé
 
+- **`catalog/section-gallery` retiré** (copie du kit) : le tri par date et
+  l'absence de résumé sont des réglages du modèle `publisher`
+  (`gallerySort`, `gallerySummary`). Titres de cartes en `h2`.
+  Retiré aussi : `exampleSite/layouts/shortcodes/mermaid.html` (copie du kit).
 - **Retiré : `content/`** (`_index.md`). Hugo monte le contenu d'un
   thème chez chaque site qui l'importe : ces pages arrivaient chez tous les
   consommateurs ; il déclarait une sortie `pagejs` qui n'existe plus.
