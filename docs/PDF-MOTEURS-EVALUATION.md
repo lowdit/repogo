@@ -100,7 +100,7 @@ Légende : **V** = vérifié dans notre stack ou doc officielle du moteur ; **D*
 
 | Contexte | Décision | Code |
 |----------|----------|------|
-| Prototype / démo interne | **C** — expérimenter dompdf.js **hors** chemin utilisateur par défaut | harness [`scripts/pdf-eval/`](../scripts/pdf-eval/README.md) |
+| Prototype / démo interne | **C** — expérimenter dompdf.js **hors** chemin utilisateur par défaut | harness `scripts/pdf-eval/` |
 | Livre publié gratuit (web + « PDF maison ») | **Paged.js + export navigateur** ou bouton dompdf **expérimental** avec mention « non vérifié AT » | pas de promesse conformité |
 | Livre **vendu** ou **crédibilité a11y** (EAA / PDF/UA) | **Ne pas** présenter dompdf.js comme moteur final ; viser **Prince** ou post-traitement + **veraPDF** sur échantillon | pipeline couche 3 séparé de Repogo |
 | Moteur principal Repogo | **Conserver Paged.js** pour **prévisualisation paginée** alignée CSS livre | Repogo reste thème Hugo |

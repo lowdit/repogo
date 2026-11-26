@@ -2,9 +2,9 @@
 
 Repogo est le **thème Hugo d’impression** de l’écosystème Lowdit : il produit des documents HTML paginés (Paged.js) prêts pour l’export PDF. Il complète **Higo** (site public) et s’appuie sur les mêmes contenus Markdown, avec une couche **print** dédiée.
 
-**Autonomie :** Repogo peut viser un site « rapports seuls » (liste + liens print), mais aujourd’hui il manque surtout layouts HTML, `i18n` et fonts embarquées — voir [`lowdit-brand/docs/ECOSYSTEME-THMES-ET-BRAND.md`](../../lowdit-brand/docs/ECOSYSTEME-THMES-ET-BRAND.md). Marque commune copiée depuis **`lowdit-brand`** via `sync-brand.sh` (sources `lowdit-brand/shared`).
+**Autonomie :** Repogo peut viser un site « rapports seuls » (liste + liens print), mais aujourd’hui il manque surtout layouts HTML, `i18n` et fonts embarquées — voir `lowdit-brand/docs/ECOSYSTEME-THMES-ET-BRAND.md` (retiré le 2026-11-26). Marque commune copiée depuis **`lowdit-brand`** via `sync-brand.sh` (sources `lowdit-brand/shared`).
 
-**Composition site** (Sligo seul, cours Repogo+Sligo, hub AO, accueils non uniformes) : [`lowdit-brand/docs/UNIVERS-COMPOSITION-SITES.md`](../../lowdit-brand/docs/UNIVERS-COMPOSITION-SITES.md).
+**Composition site** (Sligo seul, cours Repogo+Sligo, hub AO, accueils non uniformes) : `lowdit-brand/docs/UNIVERS-COMPOSITION-SITES.md` (retiré le 2026-11-26).
 
 **Implémentation print et séparation thème / site org** : [`PRINT.md`](PRINT.md) · [`lowdit-brand/docs/COUCHES-SITE-PRINT.md`](../../lowdit-brand/docs/COUCHES-SITE-PRINT.md).
 

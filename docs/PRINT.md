@@ -219,7 +219,7 @@ Repogo fournit `i18n/fr.yaml` et `en.yaml` (`toc-title`). Empiler Higo + Repogo 
 | Sortie | Rôle | Accessibilité |
 |--------|------|----------------|
 | **`print.html` + Paged.js** | Prévisualisation paginée, export **Imprimer → PDF** | Par défaut **`non_verifie`** — voir [`ACCESSIBILITE-PDF.md`](ACCESSIBILITE-PDF.md) |
-| **dompdf.js** (expérimental) | Harness [`scripts/pdf-eval/`](../scripts/pdf-eval/README.md) | Texte vectoriel **≠** PDF balisé — voir [`PDF-MOTEURS-EVALUATION.md`](PDF-MOTEURS-EVALUATION.md) |
+| **dompdf.js** (expérimental) | Harness `scripts/pdf-eval/` | Texte vectoriel **≠** PDF balisé — voir [`PDF-MOTEURS-EVALUATION.md`](PDF-MOTEURS-EVALUATION.md) |
 | **Prince / autre CLI** | Pipeline release (hors thème) | Seul candidat pour viser contrôles **auto_partiel** tagged |
 
 Repogo **ne versionne pas** de binaire PDF ; il produit le HTML print.
