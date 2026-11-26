@@ -1,7 +1,7 @@
 /* Courrier : pas de couverture. L’adresse d’org va dans @bottom (peau org). */
 
 :root {
-  --ink: #222;
+  --ink: var(--lowdit-color-text);
   --sans: Atkinson, "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
@@ -110,14 +110,14 @@ body.courrier table {
 
 body.courrier th,
 body.courrier td {
-  border: 0.4pt solid #444;
+  border: 0.4pt solid var(--lowdit-color-text-muted);
   padding: 1.6mm 2.2mm;
   vertical-align: top;
   text-align: left;
 }
 
 body.courrier th {
-  background: #f2f2f2;
+  background: var(--lowdit-color-background);
   font-weight: 700;
 }
 

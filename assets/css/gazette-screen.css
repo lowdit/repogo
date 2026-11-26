@@ -18,7 +18,7 @@
   }
 
   .pagedjs_page {
-    box-shadow: 0 0 0 1px #c7ccce, 0 5px 22px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 0 0 1px var(--lowdit-color-line), 0 5px 22px rgba(0, 0, 0, 0.12);
   }
 
   /* Avant pagination (chargement en cours, javascript désactivé) : colonne
