@@ -12,7 +12,7 @@ Thème Hugo **print** (Paged.js) de l’écosystème Lowdit : rapports, comptes 
 | [`docs/PDF-MOTEURS-EVALUATION.md`](docs/PDF-MOTEURS-EVALUATION.md) | Paged.js, dompdf.js, Prince — décision PDF |
 | [`docs/ACCESSIBILITE-PDF.md`](docs/ACCESSIBILITE-PDF.md) | Statuts de déclaration (automatisé d’abord) |
 | [`docs/TICKET-PDF-EVAL-01.md`](docs/TICKET-PDF-EVAL-01.md) | Incrément POC dompdf.js |
-| [`../lowdit-brand/docs/COUCHES-SITE-PRINT.md`](../lowdit-brand/docs/COUCHES-SITE-PRINT.md) | Séparation thème / site / org (multi-sites) |
+| [`repogo/docs/COUCHES-SITE-PRINT.md`](repogo/docs/COUCHES-SITE-PRINT.md) | Séparation thème / site / org (multi-sites) |
 
 Site type : `theme = ["minigo", "repogo"]` (ou `higo` + `repogo` pour portail éditorial).  
 Design system : dépôt **`github.com/lowdit/lowdit-brand`** (tokens/polices — pas le contenu livre).  

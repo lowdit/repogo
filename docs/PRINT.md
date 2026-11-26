@@ -1,7 +1,7 @@
 # Repogo — guide print (implémentation actuelle)
 
 > **Mode d’emploi** pour développeurs et auteurs. Vision long terme : [`VISION.md`](VISION.md).  
-> **Séparation des couches** (thème vs site org) : [`lowdit-brand/docs/COUCHES-SITE-PRINT.md`](../../lowdit-brand/docs/COUCHES-SITE-PRINT.md).  
+> **Séparation des couches** (thème vs site org) : [`repogo/docs/COUCHES-SITE-PRINT.md`](repogo/docs/COUCHES-SITE-PRINT.md).  
 > **Mise à jour Paged.js :** état, POC et incrément proposé — [`REVUE-MAJ-PAGEDJS.md`](REVUE-MAJ-PAGEDJS.md) (0.1.43 → 0.4.3 ; piège `media="screen"`).
 
 ## Entrée
