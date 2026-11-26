@@ -56,4 +56,4 @@ Invariants remarqués chez plusieurs acteurs : **curation humaine** comme diffé
 
 - [`EVOLUTION-EDITORIALE.md`](EVOLUTION-EDITORIALE.md) — répartition site porteur / moteur print
 - [`VISION.md`](VISION.md) — types de documents et périmètre Repogo
-- [`../../lowdit-brand/docs/COUCHES-SITE-PRINT.md`](../../lowdit-brand/docs/COUCHES-SITE-PRINT.md) — séparation thème / site / org
+- [`repogo/docs/COUCHES-SITE-PRINT.md`](repogo/docs/COUCHES-SITE-PRINT.md) — séparation thème / site / org

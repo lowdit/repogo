@@ -6,7 +6,7 @@ Repogo est le **thème Hugo d’impression** de l’écosystème Lowdit : il pro
 
 **Composition site** (Sligo seul, cours Repogo+Sligo, hub AO, accueils non uniformes) : `lowdit-brand/docs/UNIVERS-COMPOSITION-SITES.md` (retiré le 2026-11-26).
 
-**Implémentation print et séparation thème / site org** : [`PRINT.md`](PRINT.md) · [`lowdit-brand/docs/COUCHES-SITE-PRINT.md`](../../lowdit-brand/docs/COUCHES-SITE-PRINT.md).
+**Implémentation print et séparation thème / site org** : [`PRINT.md`](PRINT.md) · [`repogo/docs/COUCHES-SITE-PRINT.md`](repogo/docs/COUCHES-SITE-PRINT.md).
 
 ## Rôle dans l’écosystème
 
@@ -164,7 +164,7 @@ Convention **site** (Repogo ne contient aucun `{id}` org) :
 - **`assets/css/print/{id}.css`** — accents rapport (`--repogo-*`).
 - **`static/images/courrier/{id}/logo.png`** — logo en-tête.
 
-Détail et checklists : [`COUCHES-SITE-PRINT.md`](../../lowdit-brand/docs/COUCHES-SITE-PRINT.md).
+Détail et checklists : [`repogo/docs/COUCHES-SITE-PRINT.md`](repogo/docs/COUCHES-SITE-PRINT.md).
 
 Multi-organisme : un même repo (ex. blog perso, association) peut mélanger `org: fne-ain`, `org: a11y-france`, etc.
 
@@ -204,7 +204,7 @@ Extensions possibles : `print-a4` / `print-us` via `outputFormats` si besoin de 
 4. **Archetypes site** — `archetypes/coderst.md`, `archetypes/letter.md` avec `org` et outputs print.
 5. **Types audit / brief / dossier** — partials et CSS incrementaux, réutilisation TOC et couverture.
 6. **Formation Sligo** — spec `formation` + `questions` / QCM ; partials `exam`, `workbook` ; exemples miroir d’une présentation Sligo existante (`quiz` → print).
-7. **Documentation utilisateur** — [`PRINT.md`](PRINT.md) + [`COUCHES-SITE-PRINT.md`](../../lowdit-brand/docs/COUCHES-SITE-PRINT.md) ; compléter types audit/exam quand implémentés.
+7. **Documentation utilisateur** — [`PRINT.md`](PRINT.md) + [`repogo/docs/COUCHES-SITE-PRINT.md`](repogo/docs/COUCHES-SITE-PRINT.md) ; compléter types audit/exam quand implémentés.
 8. **Tests visuels** — pages fixture dans `repogo/content/` ou site demo Lowdit (dont un mini-examen QCM).
 
 ## Critères de design
