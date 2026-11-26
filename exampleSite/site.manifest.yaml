@@ -8,9 +8,8 @@ owner: lowdit
 purpose: "Démo publique pack comptes rendus — contenu fictif Collectif Horizons"
 
 profile:
-  siteProfile: publisher
-  view: publisher
-  note: "Vue publisher sur exampleSite ; les nouveaux sites pack CR ciblent thinktank + hub (voir template comptes-rendus)."
+  model: publisher
+  note: "Modèle publisher sur exampleSite ; les nouveaux sites du pack CR prennent le modèle hub (voir le gabarit comptes-rendus)."
 
 composition:
   coque: minigo

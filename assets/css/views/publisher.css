@@ -1,40 +1,40 @@
 /* Vue publisher — UI produit Repogo (catalogue + lecteur, flat éditorial) */
-.lowdit--view-publisher {
+.lowdit--model-publisher {
   --lowdit-main-max: var(--lowdit-content-wide);
 }
 
-.lowdit--view-publisher .lowdit-page-bg::before,
-.lowdit--view-publisher .lowdit-page-bg::after {
+.lowdit--model-publisher .lowdit-page-bg::before,
+.lowdit--model-publisher .lowdit-page-bg::after {
   display: none;
 }
 
-.lowdit--view-publisher .lowdit-page-bg {
+.lowdit--model-publisher .lowdit-page-bg {
   background: var(--lowdit-color-background);
 }
 
-.lowdit--view-publisher .lowdit-product .zone-slots {
+.lowdit--model-publisher .lowdit-product .lowdit-regions {
   gap: var(--lowdit-space-5, 2rem);
 }
 
-.lowdit--view-publisher .lowdit-product .zone-slot--aside {
+.lowdit--model-publisher .lowdit-product .lowdit-region--aside {
   font-size: var(--lowdit-text-sm, 0.9375rem);
   border-inline-start: 3px solid var(--lowdit-color-brand);
   padding-inline-start: var(--lowdit-space-3, 1rem);
 }
 
-.lowdit--view-publisher .lowdit-header {
+.lowdit--model-publisher .lowdit-header {
   background: var(--lowdit-color-text);
   border-bottom: none;
   box-shadow: none;
 }
 
-.lowdit--view-publisher .lowdit-logo,
-.lowdit--view-publisher .lowdit-nav a {
+.lowdit--model-publisher .lowdit-logo,
+.lowdit--model-publisher .lowdit-nav a {
   color: var(--lowdit-color-background);
 }
 
-.lowdit--view-publisher .lowdit-nav a:hover,
-.lowdit--view-publisher .lowdit-nav a[aria-current="page"] {
+.lowdit--model-publisher .lowdit-nav a:hover,
+.lowdit--model-publisher .lowdit-nav a[aria-current="page"] {
   color: var(--lowdit-color-surface);
   text-decoration: underline;
   text-underline-offset: 0.2em;
@@ -50,20 +50,20 @@ body:has(.repogo-article) {
   --lowdit-main-max: var(--lowdit-content-default);
 }
 
-.lowdit--view-publisher .lowdit-main {
+.lowdit--model-publisher .lowdit-main {
   max-width: var(--lowdit-main-max);
   padding-top: var(--lowdit-space-5);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .lowdit--view-publisher .lowdit-nav a,
+  .lowdit--model-publisher .lowdit-nav a,
   .pub-catalog__link {
     transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .lowdit--view-publisher .lowdit-nav a,
+  .lowdit--model-publisher .lowdit-nav a,
   .pub-catalog__link {
     transition: none;
   }
@@ -302,26 +302,26 @@ body:has(.repogo-article) {
   margin: 0;
 }
 
-.lowdit--view-publisher .lowdit-btn--primary {
+.lowdit--model-publisher .lowdit-btn--primary {
   background: var(--lowdit-color-text);
   color: var(--lowdit-color-surface);
   border-color: var(--lowdit-color-text);
 }
 
-.lowdit--view-publisher .lowdit-btn--primary:hover {
+.lowdit--model-publisher .lowdit-btn--primary:hover {
   background: var(--lowdit-color-surface);
   color: var(--lowdit-accent-repogo);
   border-color: var(--lowdit-accent-repogo);
   box-shadow: inset 0 0 0 1px var(--lowdit-accent-repogo);
 }
 
-.lowdit--view-publisher .lowdit-btn:focus-visible {
+.lowdit--model-publisher .lowdit-btn:focus-visible {
   outline: 2px solid var(--lowdit-accent-repogo);
   outline-offset: 2px;
 }
 
 /* ——— Boutons d'export (« version imprimable »…) bien visibles ——— */
-.lowdit--view-publisher .lowdit-exports a {
+.lowdit--model-publisher .lowdit-exports a {
   padding: 0.55rem 1rem;
   background: var(--lowdit-color-surface);
   border: 1px solid var(--lowdit-accent-repogo);
@@ -329,36 +329,36 @@ body:has(.repogo-article) {
   font-weight: 600;
 }
 
-.lowdit--view-publisher .lowdit-exports a:hover {
+.lowdit--model-publisher .lowdit-exports a:hover {
   background: color-mix(in srgb, var(--lowdit-accent-repogo) 12%, var(--lowdit-color-surface));
   border-color: var(--lowdit-accent-repogo);
 }
 
 /* Le premier export (version imprimable) en action principale, accent plein. */
-.lowdit--view-publisher .lowdit-exports a:first-child {
+.lowdit--model-publisher .lowdit-exports a:first-child {
   background: var(--lowdit-accent-repogo);
   border-color: var(--lowdit-accent-repogo);
   color: var(--lowdit-color-surface);
 }
 
-.lowdit--view-publisher .lowdit-exports a:first-child:hover {
+.lowdit--model-publisher .lowdit-exports a:first-child:hover {
   background: var(--lowdit-color-text);
   border-color: var(--lowdit-color-text);
 }
 
 /* ——— Lecture rapport (Repogo single) ——— */
-.lowdit--view-publisher .repogo-article {
+.lowdit--model-publisher .repogo-article {
   display: grid;
   gap: var(--lowdit-space-6);
 }
 
 @media (min-width: 56rem) {
-  .lowdit--view-publisher .repogo-article:has(.repogo-toc) {
+  .lowdit--model-publisher .repogo-article:has(.repogo-toc) {
     grid-template-columns: minmax(12rem, 16rem) 1fr;
     align-items: start;
   }
 
-  .lowdit--view-publisher .repogo-toc {
+  .lowdit--model-publisher .repogo-toc {
     position: sticky;
     top: var(--lowdit-space-4);
     margin: 0;
@@ -369,21 +369,21 @@ body:has(.repogo-article) {
   }
 }
 
-.lowdit--view-publisher .repogo-toc h2 {
+.lowdit--model-publisher .repogo-toc h2 {
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: var(--lowdit-tracking-label, 0.04em);
 }
 
 /* Lecture d'un rapport : corps sur une surface distincte de la page. */
-.lowdit--view-publisher .repogo-article__body {
+.lowdit--model-publisher .repogo-article__body {
   background: var(--lowdit-color-surface);
   border: 1px solid var(--lowdit-color-line);
   border-radius: var(--lowdit-radius-lg);
   padding: var(--lowdit-space-6);
 }
 
-.lowdit--view-publisher .repogo-article__body .lowdit-page-header h1 {
+.lowdit--model-publisher .repogo-article__body .lowdit-page-header h1 {
   font-family: var(--lowdit-font-reading);
   font-size: clamp(1.9rem, 3.6vw, 2.75rem);
   line-height: 1.08;
@@ -466,13 +466,13 @@ body:has(.repogo-article) {
 }
 
 /* Règles de la vue, sorties des feuilles communes du kit (2026-11-25). */
-.lowdit--view-publisher .lowdit-header {
+.lowdit--model-publisher .lowdit-header {
   position: relative;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
 
-.lowdit--view-publisher .lowdit-logo__mark {
+.lowdit--model-publisher .lowdit-logo__mark {
   background: color-mix(in srgb, var(--lowdit-color-surface) 12%, transparent);
   border-color: color-mix(in srgb, var(--lowdit-color-background) 35%, transparent);
   box-shadow: none;

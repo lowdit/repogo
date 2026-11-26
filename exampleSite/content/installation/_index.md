@@ -27,8 +27,7 @@ hugo server
 theme = ["repogo", "minigo"]
 
 [params.lowdit]
-  siteProfile = "publisher"
-  view = "publisher"
+  model = "publisher"
 ```
 
 Puis `hugo server` : vos rapports se construisent depuis `content/reports/`.

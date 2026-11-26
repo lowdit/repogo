@@ -9,6 +9,9 @@ reçoivent les sites qui suivent `main`. Politique :
 
 ### Cassé
 
+- **Classe de modèle renommée** : la feuille `assets/css/views/*.css` cible
+  `.lowdit--model-<feuille>` (posée par le kit) au lieu de `.lowdit--view-<feuille>`.
+  Où : CSS d'un site qui ciblait `.lowdit--view-*`. Migrer : renommer à l'identique.
 - **`catalog/section-gallery` retiré** (copie du kit) : le tri par date et
   l'absence de résumé sont des réglages du modèle `publisher`
   (`gallerySort`, `gallerySummary`). Titres de cartes en `h2`.

@@ -29,8 +29,10 @@ theme = ["minigo", "repogo"]
 
 [params.lowdit]
   siteType = "gazette"
-  siteProfile = "hub"      # navigation kiosque
-  view = "publisher"       # défaut coque — cf. lowtus
+  model = "hub"            # navigation kiosque (minigo)
+
+[params.lowdit.models.hub]
+  sheet = "publisher"      # feuille de repogo — cf. lowtus
 ```
 
 Front matter page :
