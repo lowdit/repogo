@@ -1,6 +1,6 @@
 # Inventaire — vague 3 composition CSS (Repogo)
 
-> **Date :** 2026-11-13 · **Fil :** [`MIGRATION-UNIVERS-CSS.md`](../../lowdit-brand/docs/MIGRATION-UNIVERS-CSS.md) vague 3 (Repogo d’abord).
+> **Date :** 2026-11-13 · **Fil :** `MIGRATION-UNIVERS-CSS.md` (retiré le 2026-11-26) vague 3 (Repogo d’abord).
 > **Périmètre :** écrons Hugo + CSS racine `repogo/` — hors `public/`, hors vague 5 (alias).
 
 ## Layouts (`repogo/layouts/`)
