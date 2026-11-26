@@ -1,10 +1,6 @@
 /* Vue publisher — UI produit Repogo (catalogue + lecteur, flat éditorial) */
 .lowdit--view-publisher {
-  --view-accent: var(--lowdit-accent-repogo);
-  --view-surface-page: var(--lowdit-surface-page);
-  --catalog-accent: var(--lowdit-accent-repogo);
   --lowdit-main-max: var(--lowdit-content-wide);
-  --lowdit-surface-page: var(--view-surface-page);
 }
 
 .lowdit--view-publisher .lowdit-page-bg::before,
@@ -13,20 +9,7 @@
 }
 
 .lowdit--view-publisher .lowdit-page-bg {
-  background: var(--view-surface-page);
-}
-
-body.lowdit--view-publisher[data-surface="cream"] {
-  --view-surface-page: var(--lowdit-color-background);
-}
-
-body.lowdit--view-publisher[data-surface="white"] {
-  --view-surface-page: var(--lowdit-color-surface);
-}
-
-body.lowdit--view-publisher[data-surface="night"] {
-  --view-surface-page: var(--lowdit-color-text);
-  --lowdit-color-link: var(--lowdit-color-background);
+  background: var(--lowdit-color-background);
 }
 
 .lowdit--view-publisher .lowdit-product .zone-slots {
@@ -35,7 +18,7 @@ body.lowdit--view-publisher[data-surface="night"] {
 
 .lowdit--view-publisher .lowdit-product .zone-slot--aside {
   font-size: var(--lowdit-text-sm, 0.9375rem);
-  border-inline-start: 3px solid var(--lowdit-charte-accent);
+  border-inline-start: 3px solid var(--lowdit-color-brand);
   padding-inline-start: var(--lowdit-space-3, 1rem);
 }
 
@@ -101,7 +84,7 @@ body:has(.repogo-article) {
     color-mix(in srgb, var(--lowdit-accent-repogo) 8%, var(--lowdit-color-surface)) 100%
   );
   box-shadow: 0 1.25rem 2.75rem color-mix(in srgb, var(--lowdit-color-text) 10%, transparent);
-  border: 1px solid var(--lowdit-border-strong);
+  border: 1px solid var(--lowdit-color-line-strong);
   border-radius: var(--lowdit-radius-lg);
 }
 
@@ -157,7 +140,7 @@ body:has(.repogo-article) {
 /* ——— Catalogue (liste dense) ——— */
 .pub-catalog {
   background: var(--lowdit-color-surface);
-  border: 1px solid var(--lowdit-border-subtle);
+  border: 1px solid var(--lowdit-color-line);
   border-radius: var(--lowdit-radius-md);
   padding: var(--lowdit-space-4);
 }
@@ -177,7 +160,7 @@ body:has(.repogo-article) {
 }
 
 .pub-catalog__item {
-  border-bottom: 1px solid var(--lowdit-border-subtle);
+  border-bottom: 1px solid var(--lowdit-color-line);
 }
 
 .pub-catalog__item--current .pub-catalog__link {
@@ -213,7 +196,7 @@ body:has(.repogo-article) {
     color-mix(in srgb, var(--pub-accent, var(--lowdit-accent-repogo)) 70%, var(--lowdit-color-text)),
     var(--lowdit-color-text)
   );
-  border: 1px solid var(--lowdit-border-subtle);
+  border: 1px solid var(--lowdit-color-line);
 }
 
 .pub-catalog__text {
@@ -258,7 +241,7 @@ body:has(.repogo-article) {
 .pub-reader {
   position: relative;
   background: var(--lowdit-color-surface);
-  border: 1px solid var(--lowdit-border-strong);
+  border: 1px solid var(--lowdit-color-line-strong);
   border-radius: var(--lowdit-radius-lg);
   padding: var(--lowdit-space-6);
   min-height: 14rem;
@@ -280,7 +263,7 @@ body:has(.repogo-article) {
     aspect-ratio: 2 / 3;
     border-radius: var(--lowdit-radius-sm);
     box-shadow: var(--lowdit-shadow-md);
-    border: 1px solid var(--lowdit-border-subtle);
+    border: 1px solid var(--lowdit-color-line);
   }
 }
 
@@ -381,7 +364,7 @@ body:has(.repogo-article) {
     margin: 0;
     padding: var(--lowdit-space-4);
     background: var(--lowdit-color-surface);
-    border: 1px solid var(--lowdit-border-subtle);
+    border: 1px solid var(--lowdit-color-line);
     border-radius: var(--lowdit-radius-md);
   }
 }
@@ -395,7 +378,7 @@ body:has(.repogo-article) {
 /* Lecture d'un rapport : corps sur une surface distincte de la page. */
 .lowdit--view-publisher .repogo-article__body {
   background: var(--lowdit-color-surface);
-  border: 1px solid var(--lowdit-border-subtle);
+  border: 1px solid var(--lowdit-color-line);
   border-radius: var(--lowdit-radius-lg);
   padding: var(--lowdit-space-6);
 }
@@ -419,7 +402,7 @@ body:has(.repogo-article) {
   margin-top: var(--lowdit-space-5);
   padding: var(--lowdit-space-4);
   background: color-mix(in srgb, var(--lowdit-accent-repogo) 6%, var(--lowdit-color-surface));
-  border: 1px solid var(--lowdit-border-subtle);
+  border: 1px solid var(--lowdit-color-line);
   border-radius: var(--lowdit-radius-md);
 }
 
@@ -495,12 +478,3 @@ body:has(.repogo-article) {
   box-shadow: none;
 }
 
-/* Accents par vue */
-.lowdit--view-publisher {
-  --lowdit-charte-accent: var(--lowdit-accent-repogo);
-  --lowdit-charte-gradient: linear-gradient(
-    165deg,
-    var(--lowdit-accent-repogo) 0%,
-    var(--lowdit-color-text) 100%
-  );
-}
