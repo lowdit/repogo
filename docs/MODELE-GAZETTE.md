@@ -197,4 +197,4 @@ Pilote BK : gazette (kiosque / feuille payante). Newsletter = la queue rendue re
 
 **Usage agent :** [Sea Harvest](https://www.seaharvest.net.au/contact/) + fiche **Message Ukraine** ([registre § typo-color](../brand/REFERENCES-DESIGN-SKILLS-ET-SITES.md#patterns-pédagogiques--typo-aplats-one-page)) pour **composition** ; implémentation dans la vue édition gazette, pas le DS global.
 
-**Incrément essai (pas copie) :** [`P-gazette-layout-01`](../../lowtech-dev-method/plans/ready/P-gazette-layout-01.md) — styles sur `gazette.css` + édition échantillon ; checkpoint « gazette Lowdit » obligatoire.
+**Incrément essai (pas copie) :** [`P-gazette-layout-01`](../../lowtech-dev-method/plans/archived/P-gazette-layout-01.md) — styles sur `gazette.css` + édition échantillon ; checkpoint « gazette Lowdit » obligatoire.
