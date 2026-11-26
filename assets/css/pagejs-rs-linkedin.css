@@ -1,15 +1,15 @@
 /* Variante inspirée du carrousel LinkedIn (webperf) : relief/ombrage sur fond, sans casser pagejs-rs.css */
 :root {
-    --color-background: #f4f6fb;
-    --color-pageBox: #555;
-    --color-paper: #ffffff;
-    --color-main: #1a1a2e;
+    --color-background: var(--lowdit-color-background);
+    --color-pageBox: var(--lowdit-color-text-muted);
+    --color-paper: var(--lowdit-color-surface);
+    --color-main: var(--lowdit-color-text);
     --shadow-card: 0 18px 40px rgba(0,0,0,0.12), 0 6px 12px rgba(0,0,0,0.08);
     --shadow-soft: 0 8px 20px rgba(0,0,0,0.10);
 }
 
 .pagedjs_sheet {
-    background: linear-gradient(160deg, #f4f6fb 0%, #e9ecf5 100%);
+    background: linear-gradient(160deg, var(--lowdit-color-background) 0%, var(--lowdit-color-background) 100%);
 }
 
 .chapter {
@@ -27,12 +27,12 @@
 }
 
 .chapter p {
-    color: #2b2b3a;
+    color: var(--lowdit-color-text);
     line-height: 1.35;
 }
 
 .chapter blockquote {
-    background: #f7f8fc;
+    background: var(--lowdit-color-background);
     border-left: 6px solid var(--color-main);
     border-radius: 12px;
     box-shadow: var(--shadow-soft);

@@ -3,10 +3,10 @@
 /* Change the look */
 :root {
     --color-background: whitesmoke;
-    --color-pageBox: #666;
+    --color-pageBox: var(--lowdit-color-text-muted);
     --color-paper: white;
     --color-marginBox: transparent;
-    --color-main: #2F6BFF;
+    --color-main: var(--lowdit-accent-repogo);
     --pagedjs-width: 1080px;
     --pagedjs-height: 1080px;
     --pagedjs-width-right: 1080px;
@@ -20,7 +20,7 @@
     --text-xl: 1.5rem;    /* 24px */
     --text-2xl: 4.25rem;  /* 36px */
     --text-3xl: 6.375rem; /* 54px */
-    --c1: #f0f8ff;
+    --c1: var(--lowdit-color-background);
     --c2: var(--color-main);
 }
 
@@ -151,7 +151,7 @@ blockquote {
   margin: 2em 0 0;
   padding-left: 1.5em;
   font-size: 140%;
-  border-color: #fff;
+  border-color: var(--lowdit-color-surface);
   background: transparent;
   border: none;
   box-shadow: none;
@@ -190,7 +190,7 @@ hr {
   color: currentColor;
   /* For iOS < 15 to remove gradient background */
   background-color: CanvasText;
-  background-color: #fff;
+  background-color: var(--lowdit-color-surface);
   border: 0.15em solid currentColor;
   border-radius: 5pt;
   transform: translateY(-0.075em);
@@ -220,7 +220,7 @@ blockquote {
 	padding: 2.5rem 6rem 6rem;
 	margin: 4rem 2rem;
 	font-size: 1.6rem;
-	background: conic-gradient(from 180deg at 100% calc(100% - 1rem), var(--c2) 0 25%, #fff0 0 100%), conic-gradient(from 180deg at 1rem 50%, var(--c2) 0 25%, #fff0 0 100%), conic-gradient(from 0deg at calc(100% - 1rem) 50%, var(--c2) 0 25%, #fff0 0 100%), conic-gradient(from 0deg at 0rem 1rem, var(--c2) 0 25%, #fff0 0 100%);
+	background: conic-gradient(from 180deg at 100% calc(100% - 1rem), var(--c2) 0 25%, transparent 0 100%), conic-gradient(from 180deg at 1rem 50%, var(--c2) 0 25%, transparent 0 100%), conic-gradient(from 0deg at calc(100% - 1rem) 50%, var(--c2) 0 25%, transparent 0 100%), conic-gradient(from 0deg at 0rem 1rem, var(--c2) 0 25%, transparent 0 100%);
 }
 
 blockquote:before,
@@ -236,7 +236,7 @@ blockquote p:after {
 	align-items: flex-start;
 	content: " ";
 	display: inline-flex;
-	background: #f000;
+	background: transparent;
 	width: 8rem;
 	height: 3rem;
 }

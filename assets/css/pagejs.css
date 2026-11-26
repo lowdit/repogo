@@ -4,23 +4,23 @@
 
 :root {
   /* Surchargeables par css/print/{org}.css sur le site */
-  --repogo-ink: #0B2545;
-  --repogo-navy: #0B2545;
-  --repogo-link: #2F6BFF;
-  --repogo-accent: #2F6BFF;
-  --repogo-surface: #F7F6F2;
-  --repogo-muted: #687280;
-  --repogo-line: #E4E1DA;
+  --repogo-ink: var(--lowdit-color-text, #0B2545);
+  --repogo-navy: var(--lowdit-color-text, #0B2545);
+  --repogo-link: var(--lowdit-accent-repogo, #2F6BFF);
+  --repogo-accent: var(--lowdit-accent-repogo, #2F6BFF);
+  --repogo-surface: var(--lowdit-color-background, #F7F6F2);
+  --repogo-muted: var(--lowdit-color-text-subtle, #687280);
+  --repogo-line: var(--lowdit-color-line, #E4E1DA);
 
   --ink: var(--repogo-ink);
   --navy: var(--repogo-navy);
   --blue: var(--repogo-link);
   --orange: var(--repogo-accent);
   --light-blue: var(--repogo-surface);
-  --light-grey: #f5f6f6;
+  --light-grey: var(--lowdit-color-background, #f5f6f6);
   --medium-grey: var(--repogo-muted);
   --line: var(--repogo-line);
-  --paper: #ffffff;
+  --paper: var(--lowdit-color-surface, #ffffff);
 
   --serif: "Georgia", "Times New Roman", serif;
   --sans: 'Atkinson',"Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -239,8 +239,8 @@ hr {
   background:
     linear-gradient(
       135deg,
-      #ffffff 0%,
-      #ffffff 68%,
+      var(--lowdit-color-surface, #ffffff) 0%,
+      var(--lowdit-color-surface, #ffffff) 68%,
       var(--light-blue) 68%,
       var(--light-blue) 100%
     );
@@ -531,7 +531,7 @@ th {
 }
 
 tr:nth-child(even) td {
-  background: #fafbfb;
+  background: var(--lowdit-color-background, #fafbfb);
 }
 
 /* ---------------------------------------------------------
@@ -693,7 +693,7 @@ caption {
 }
 
 [data-id="list-toc-generated"] .toc-element a span {
-  background: #fff;
+  background: var(--lowdit-color-surface, #fff);
   padding-left: 3pt;
   position: absolute;
   right: 0;
@@ -735,8 +735,8 @@ blockquote {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #c8c8c8;
-  background: #272822;
+  color: var(--lowdit-color-line, #c8c8c8);
+  background: var(--lowdit-color-text, #272822);
   border-radius: 3px 3px 0 0;
 }
 
@@ -758,8 +758,8 @@ pre {
   line-height: 1.45;
   border-radius: 3px;
   /* Print : pas le rose Monokai (#f92672) — texte uni lisible sur fond sombre */
-  color: #f2f2f2 !important;
-  background-color: #272822 !important;
+  color: var(--lowdit-color-surface, #f2f2f2) !important;
+  background-color: var(--lowdit-color-text, #272822) !important;
 }
 
 .highlight > pre span,

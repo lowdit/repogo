@@ -13,25 +13,25 @@ body.record .record-date {
 
 body.record .record-authors {
   margin: 0.25em 0 0;
-  color: #444;
+  color: var(--lowdit-color-text-muted);
 }
 
 body.record .record-title {
-  color: #1c1f1e;
+  color: var(--lowdit-color-text);
   margin: 0 0 3mm;
   padding-bottom: 2mm;
-  border-bottom: 2px solid var(--print-accent, var(--repogo-accent, #a2191f));
+  border-bottom: 2px solid var(--print-accent, var(--repogo-accent, var(--lowdit-color-error)));
 }
 
 body.record .record-lead {
   margin: 0 0 5mm;
-  color: #444;
+  color: var(--lowdit-color-text-muted);
   font-size: 10.5pt;
 }
 
 body.record h2 {
-  color: #1c1f1e;
-  border-left: 3px solid var(--print-accent, var(--repogo-accent, #a2191f));
+  color: var(--lowdit-color-text);
+  border-left: 3px solid var(--print-accent, var(--repogo-accent, var(--lowdit-color-error)));
   padding-left: 3mm;
   margin-top: 6mm;
 }

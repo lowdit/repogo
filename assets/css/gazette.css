@@ -10,23 +10,23 @@
 
 :root {
   /* Surchargeables par css/print/{org}.css sur le site, comme pagejs.css */
-  --repogo-ink: #0B2545;
-  --repogo-navy: #0B2545;
-  --repogo-accent: #2F6BFF;
-  --repogo-surface: #EDECE7;
-  --repogo-muted: #687280;
+  --repogo-ink: var(--lowdit-color-text);
+  --repogo-navy: var(--lowdit-color-text);
+  --repogo-accent: var(--lowdit-accent-repogo);
+  --repogo-surface: var(--lowdit-color-line);
+  --repogo-muted: var(--lowdit-color-text-subtle);
   /* Texte secondaire corps : ≥ 4,5:1 sur blanc (leads, fils) — #687280 ≈ 4,88:1, un peu juste en petit italique */
-  --gazette-text-secondary: #4a5568;
-  --repogo-line: #E4E1DA;
+  --gazette-text-secondary: var(--lowdit-color-text-muted);
+  --repogo-line: var(--lowdit-color-line);
 
   --ink: var(--repogo-ink);
   --navy: var(--repogo-navy);
   --medium-grey: var(--repogo-muted);
   --line: var(--repogo-line);
-  --paper: #ffffff;
+  --paper: var(--lowdit-color-surface);
   /* Papier institutionnel : ton chaud discret (print + aperçu) */
-  --gazette-page-bg: #f9f8f6;
-  --gazette-ink-muted: #3d4f63;
+  --gazette-page-bg: var(--lowdit-color-background);
+  --gazette-ink-muted: var(--lowdit-accent-repogo);
 
   --serif: "Atkinson", Georgia, "Times New Roman", serif;
   --sans: "Atkinson", "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -42,7 +42,7 @@
 
 @page {
   size: A4;
-  background-color: #f9f8f6;
+  background-color: var(--lowdit-color-background);
   /* Corps large ; marge haute franche pour reprise après coupure */
   margin: 12mm 10mm 16mm 10mm;
 
@@ -110,7 +110,7 @@ body.gazette {
 
 /* Fond feuille : pagebox (aperçu + dialogue Imprimer → PDF) */
 .pagedjs_page .pagedjs_pagebox {
-  background-color: #f9f8f6;
+  background-color: var(--lowdit-color-background);
   background: var(--gazette-page-bg);
 }
 
@@ -272,7 +272,7 @@ body.gazette {
   border: 0.35pt solid var(--line);
   border-top: none;
   border-left: 2.5pt solid var(--repogo-accent);
-  background: color-mix(in srgb, var(--repogo-accent) 4%, #f9f8f6);
+  background: color-mix(in srgb, var(--repogo-accent) 4%, var(--lowdit-color-background));
   break-inside: avoid;
 }
 
@@ -370,12 +370,12 @@ body.gazette {
   --gazette-part-color: var(--ink);
 }
 
-.gazette-body .gazette-part--editorial { --gazette-part-color: #0b2545; }
-.gazette-body .gazette-part--tendances { --gazette-part-color: #2f6bff; }
-.gazette-body .gazette-part--risques { --gazette-part-color: #c2410c; }
-.gazette-body .gazette-part--methode { --gazette-part-color: #0d9488; }
-.gazette-body .gazette-part--organisation { --gazette-part-color: #7c3aed; }
-.gazette-body .gazette-part--sources { --gazette-part-color: #687280; }
+.gazette-body .gazette-part--editorial { --gazette-part-color: var(--lowdit-color-text); }
+.gazette-body .gazette-part--tendances { --gazette-part-color: var(--lowdit-accent-repogo); }
+.gazette-body .gazette-part--risques { --gazette-part-color: var(--lowdit-color-warning); }
+.gazette-body .gazette-part--methode { --gazette-part-color: var(--lowdit-color-highlight); }
+.gazette-body .gazette-part--organisation { --gazette-part-color: var(--lowdit-accent-repogo); }
+.gazette-body .gazette-part--sources { --gazette-part-color: var(--lowdit-color-text-subtle); }
 
 .gazette-body .gazette-part--sources,
 .gazette-body > h2#sources {
@@ -404,11 +404,11 @@ body.gazette {
   color: var(--gazette-part-color, var(--ink));
 }
 
-.gazette-body h2#tendances { --gazette-part-color: #2f6bff; color: #2f6bff; }
-.gazette-body h2#promesses-et-risques { --gazette-part-color: #c2410c; color: #c2410c; }
-.gazette-body h2#methode-et-maturite { --gazette-part-color: #0d9488; color: #0d9488; }
-.gazette-body h2#organisation { --gazette-part-color: #7c3aed; color: #7c3aed; }
-.gazette-body h2#sources { --gazette-part-color: #687280; color: #687280; font-size: 12pt; }
+.gazette-body h2#tendances { --gazette-part-color: var(--lowdit-accent-repogo); color: var(--lowdit-accent-repogo); }
+.gazette-body h2#promesses-et-risques { --gazette-part-color: var(--lowdit-color-warning); color: var(--lowdit-color-warning); }
+.gazette-body h2#methode-et-maturite { --gazette-part-color: var(--lowdit-color-highlight); color: var(--lowdit-color-highlight); }
+.gazette-body h2#organisation { --gazette-part-color: var(--lowdit-accent-repogo); color: var(--lowdit-accent-repogo); }
+.gazette-body h2#sources { --gazette-part-color: var(--lowdit-color-text-subtle); color: var(--lowdit-color-text-subtle); font-size: 12pt; }
 
 .gazette-body .gazette-part > h2::before,
 .gazette-body > h2.gazette-rubrique::before,
@@ -754,14 +754,14 @@ body.gazette {
 
 .gazette-body th,
 .gazette-body td {
-  border: 0.4pt solid #444;
+  border: 0.4pt solid var(--lowdit-color-text-muted);
   padding: 1.8mm 2.2mm;
   vertical-align: top;
   text-align: left;
 }
 
 .gazette-body th {
-  background: #f2f2f2;
+  background: var(--lowdit-color-background);
   font-weight: 700;
 }
 
@@ -784,7 +784,7 @@ body.gazette {
   white-space: nowrap;
   word-break: keep-all;
   padding: 0.05em 0.2em;
-  background: color-mix(in srgb, var(--ink) 4%, #f9f8f6);
+  background: color-mix(in srgb, var(--ink) 4%, var(--lowdit-color-background));
   border: 0.25pt solid color-mix(in srgb, var(--ink) 12%, var(--line));
   border-radius: 0.2mm;
 }
@@ -794,7 +794,7 @@ body.gazette {
   padding: 3mm;
   font-family: ui-monospace, Consolas, Menlo, monospace;
   font-size: 9pt;
-  background: #f2f2f2;
+  background: var(--lowdit-color-background);
   white-space: pre-wrap;
   break-inside: avoid;
   text-align: left;
@@ -851,11 +851,11 @@ body.gazette {
   }
 
   .pagedjs_page .pagedjs_pagebox {
-    background-color: #f9f8f6;
+    background-color: var(--lowdit-color-background);
     background: var(--gazette-page-bg);
   }
 
   .pagedjs_sheet {
-    background-color: #f9f8f6;
+    background-color: var(--lowdit-color-background);
   }
 }
