@@ -23,9 +23,8 @@
   permalinkable = true
   isHTML = true
 
-# Modèle servi par repogo : accueil éditorial et feuille du lecteur/catalogue.
+# Modèle servi par repogo (accueil éditorial, feuille du lecteur/catalogue) :
+# data/lowdit/modules/repogo.yaml. Réglages du catalogue :
 [params.lowdit.models.publisher]
-  home = "home/publisher.html"
-  sheet = "publisher"
   gallerySort = "date"       # catalogue : parutions récentes d'abord
   gallerySummary = false

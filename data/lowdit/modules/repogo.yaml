@@ -1,0 +1,10 @@
+# Inscription du module dans le kit (lowdit-kit/docs/CSS.md, « Inscription
+# d'un module » ; lu par lowdit/modules). Un site surcharge un réglage par
+# [params.lowdit.models.<modèle>] (sheet, home…), sans recopier ce fichier.
+nom: repogo
+# Régions remplies par _default/single : en-tête de rapport, contenu, sommaire.
+regions: [ouverture, corps, marge]
+modeles:
+  publisher:
+    accueil: home/publisher.html
+    feuille: views/publisher
