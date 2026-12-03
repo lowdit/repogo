@@ -18,3 +18,5 @@ hugo.linux
 
 # Editors
 .vscode
+# Modules Hugo : versions résolues par la CI (dernière version), jamais figées ici.
+go.sum
