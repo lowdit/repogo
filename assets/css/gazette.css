@@ -12,7 +12,7 @@
   /* Surchargeables par css/print/{org}.css sur le site, comme pagejs.css */
   --repogo-ink: var(--lowdit-color-text);
   --repogo-navy: var(--lowdit-color-text);
-  --repogo-accent: var(--lowdit-accent-repogo);
+  --repogo-accent: var(--lowdit-color-accent);
   --repogo-surface: var(--lowdit-color-line);
   --repogo-muted: var(--lowdit-color-text-subtle);
   /* Texte secondaire corps : ≥ 4,5:1 sur blanc (leads, fils) — #687280 ≈ 4,88:1, un peu juste en petit italique */
@@ -26,7 +26,7 @@
   --paper: var(--lowdit-color-surface);
   /* Papier institutionnel : ton chaud discret (print + aperçu) */
   --gazette-page-bg: var(--lowdit-color-background);
-  --gazette-ink-muted: var(--lowdit-accent-repogo);
+  --gazette-ink-muted: var(--lowdit-color-accent);
 
   --serif: "Atkinson", Georgia, "Times New Roman", serif;
   --sans: "Atkinson", "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -371,10 +371,10 @@ body.gazette {
 }
 
 .gazette-body .gazette-part--editorial { --gazette-part-color: var(--lowdit-color-text); }
-.gazette-body .gazette-part--tendances { --gazette-part-color: var(--lowdit-accent-repogo); }
+.gazette-body .gazette-part--tendances { --gazette-part-color: var(--lowdit-color-accent); }
 .gazette-body .gazette-part--risques { --gazette-part-color: var(--lowdit-color-warning); }
 .gazette-body .gazette-part--methode { --gazette-part-color: var(--lowdit-color-highlight); }
-.gazette-body .gazette-part--organisation { --gazette-part-color: var(--lowdit-accent-repogo); }
+.gazette-body .gazette-part--organisation { --gazette-part-color: var(--lowdit-color-accent); }
 .gazette-body .gazette-part--sources { --gazette-part-color: var(--lowdit-color-text-subtle); }
 
 .gazette-body .gazette-part--sources,
@@ -404,10 +404,10 @@ body.gazette {
   color: var(--gazette-part-color, var(--ink));
 }
 
-.gazette-body h2#tendances { --gazette-part-color: var(--lowdit-accent-repogo); color: var(--lowdit-accent-repogo); }
+.gazette-body h2#tendances { --gazette-part-color: var(--lowdit-color-accent); color: var(--lowdit-color-accent); }
 .gazette-body h2#promesses-et-risques { --gazette-part-color: var(--lowdit-color-warning); color: var(--lowdit-color-warning); }
 .gazette-body h2#methode-et-maturite { --gazette-part-color: var(--lowdit-color-highlight); color: var(--lowdit-color-highlight); }
-.gazette-body h2#organisation { --gazette-part-color: var(--lowdit-accent-repogo); color: var(--lowdit-accent-repogo); }
+.gazette-body h2#organisation { --gazette-part-color: var(--lowdit-color-accent); color: var(--lowdit-color-accent); }
 .gazette-body h2#sources { --gazette-part-color: var(--lowdit-color-text-subtle); color: var(--lowdit-color-text-subtle); font-size: 12pt; }
 
 .gazette-body .gazette-part > h2::before,
