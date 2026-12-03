@@ -37,7 +37,7 @@
   <link rel=stylesheet type=text/css href="{{ .RelPermalink }}" media="all">
   {{- end }}
   {{- end }}
-  <link rel=stylesheet type=text/css href="{{ (resources.Get "css/courrier-screen.css").RelPermalink }}" media="screen">
+  <link rel=stylesheet type=text/css href="{{ (resources.Get "css/courrier-screen.css").RelPermalink }}" media="all" data-pagedjs-ignore>
   {{- else if $isGazette }}
   <link rel=stylesheet type=text/css href="{{ (resources.Get "css/gazette.css").RelPermalink }}" media="all">
   {{- with $printOrg }}
@@ -45,7 +45,7 @@
   <link rel=stylesheet type=text/css href="{{ .RelPermalink }}" media="all">
   {{- end }}
   {{- end }}
-  <link rel=stylesheet type=text/css href="{{ (resources.Get "css/gazette-screen.css").RelPermalink }}" media="screen">
+  <link rel=stylesheet type=text/css href="{{ (resources.Get "css/gazette-screen.css").RelPermalink }}" media="all" data-pagedjs-ignore>
   {{- else if $isReport }}
   <link rel=stylesheet type=text/css href="{{ (resources.Get "css/pagejs.css").RelPermalink }}" media="all">
   {{- if eq $BaseName "abstract" }}
@@ -56,12 +56,8 @@
   <link rel=stylesheet type=text/css href="{{ .RelPermalink }}" media="all">
   {{- end }}
   {{- end }}
-  <link rel=stylesheet type=text/css href="{{ (resources.Get "css/pagejs-screen.css").RelPermalink }}" media="screen">
+  <link rel=stylesheet type=text/css href="{{ (resources.Get "css/pagejs-screen.css").RelPermalink }}" media="all" data-pagedjs-ignore>
   {{- end }}
-  <style media="print" data-pagedjs-ignore>
-    .repogo-mobile { display: none !important; }
-    .footnote-backref { display: none !important; }
-  </style>
   <link rel="preload" href="{{ "assets/css/fonts.css" | relURL }}" as="style">
   <link rel="stylesheet" href="{{ "assets/css/fonts.css" | relURL }}"/>
   {{- with resources.Get "sass/vendors/_admonitions.scss" }}
@@ -81,7 +77,18 @@
       before: function () {
         var source = document.getElementById("content");
         if (!source) return;
-        if (document.getElementById("repogo-mobile")) {
+        /* Rapport : le code s'imprime en texte clair uni sur fond sombre
+           (pagejs.css) ; les couleurs en ligne de Chroma sont retirées, la
+           mise en lignes (display, tab-size) reste. */
+        if ((window.RepogoPrintConfig || {}).type === "report") {
+          source.querySelectorAll(".highlight pre[style], .highlight pre [style]").forEach(function (el) {
+            ["color", "background-color", "background", "font-weight", "font-style"].forEach(function (p) {
+              el.style.removeProperty(p);
+            });
+          });
+        }
+        /* Document vide (ex. abrégé sans contenu) : pas de lecture mobile. */
+        if (document.getElementById("repogo-mobile") || !source.textContent.trim()) {
           window.PagedConfig.content = source;
           return;
         }

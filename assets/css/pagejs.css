@@ -749,25 +749,27 @@ blockquote {
   margin-top: 0;
 }
 
+/* Print : pas le rose Monokai (#f92672) — texte uni lisible sur fond sombre.
+   Les styles en ligne de Chroma sont retirés avant la pagination
+   (print/main.html, rapports seulement) : ces règles suffisent. */
 .highlight > pre,
 pre {
   margin: 0 0 1em;
-  padding: 12px 14px !important;
+  padding: 12px 14px;
   overflow-x: auto;
   font-size: 8pt;
   line-height: 1.45;
   border-radius: 3px;
-  /* Print : pas le rose Monokai (#f92672) — texte uni lisible sur fond sombre */
-  color: var(--lowdit-color-surface, #f2f2f2) !important;
-  background-color: var(--lowdit-color-text, #272822) !important;
+  color: var(--lowdit-color-surface, #f2f2f2);
+  background-color: var(--lowdit-color-text, #272822);
 }
 
 .highlight > pre span,
 pre span {
-  color: inherit !important;
-  background: transparent !important;
-  font-weight: inherit !important;
-  font-style: inherit !important;
+  color: inherit;
+  background: transparent;
+  font-weight: inherit;
+  font-style: inherit;
 }
 
 .code-language + .highlight > pre {
@@ -790,7 +792,7 @@ pre span {
     background: white;
   }
 
-  .no-print {
-    display: none !important;
+  body .no-print {
+    display: none;
   }
 }
