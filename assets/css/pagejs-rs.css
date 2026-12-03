@@ -40,9 +40,11 @@ body {
   font-size: 180%;
 }
 
-.pagedjs_page {
-  --pagedjs-pagebox-width: 1080px !important;
-  --pagedjs-pagebox-height: 1080px !important;
+/* Format carré de l'abrégé : body.abstract l'emporte sur les règles de
+   pagejs.css et sur celles que Paged.js insère après (même cible). */
+body.abstract .pagedjs_page {
+  --pagedjs-pagebox-width: 1080px;
+  --pagedjs-pagebox-height: 1080px;
 }
 
 header {
@@ -100,16 +102,16 @@ h2 {
   font-size: 5rem;
 }
 
-h3 {
-  font-size: 3.5rem !important;
+body.abstract h3 {
+  font-size: 3.5rem;
 }
 
-p {
-  font-size: 3.5rem !important;
+body.abstract p {
+  font-size: 3.5rem;
 }
 
-ul {
-  font-size: 3rem !important;
+body.abstract ul {
+  font-size: 3rem;
 }
 
 ul>li {
@@ -158,8 +160,11 @@ blockquote {
 }
 
 blockquote p {
-  font-size: 3.2rem !important;
   font-weight: 300;
+}
+
+body.abstract blockquote p {
+  font-size: 3.2rem;
 }
 
 blockquote p:has(em) {

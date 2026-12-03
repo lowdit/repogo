@@ -1,7 +1,9 @@
-/* Extrait de gazette.css — écran uniquement, chargé en media=screen.
-   Paged.js 0.4.x retire les feuilles media=all et supprime @media screen
-   de son CSS de pagination : ces règles doivent rester hors de son périmètre. */
+/* Extrait de gazette.css — hors pagination : chargé avec data-pagedjs-ignore
+   (Paged.js 0.4.x retire les feuilles qu'il traite et supprime leurs
+   @media screen). Le navigateur l'applique seul : règles d'écran sous
+   @media screen, règles d'impression du navigateur sous @media print. */
 
+@media screen {
 @media screen {
   body.gazette {
     margin: 0;
@@ -158,4 +160,13 @@
 .title-element:focus {
   outline: 2px solid currentColor;
   outline-offset: 3px;
+}
+}
+
+/* Impression : ni la lecture mobile ni les retours de note. */
+@media print {
+  .repogo-mobile,
+  .footnote-backref {
+    display: none;
+  }
 }

@@ -345,15 +345,15 @@ body.gazette {
 
 /* Fragment orphelin laissé par Paged.js quand un titre est repoussé */
 .gazette-body h2:empty {
-  display: none !important;
-  height: 0 !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  border: none !important;
+  display: none;
+  height: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
 }
 
 .gazette-body h2:empty::before {
-  display: none !important;
+  display: none;
 }
 
 /* Pas de pseudo-titre global : évite carré/filet fantôme après fragmentation Paged.js */
