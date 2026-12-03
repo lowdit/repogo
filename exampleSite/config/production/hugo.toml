@@ -1,4 +1,4 @@
-# Production / CI : mêmes modules que config/_default, versions épinglées par
-# go.mod (pas d'espace de travail local).
+# Production / CI : mêmes modules que config/_default, sans espace de travail
+# local (la CI résout la dernière version des modules).
 [module]
   workspace = "off"

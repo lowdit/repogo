@@ -3,6 +3,11 @@
     extended = true
     min = "0.128.0"
 
+  # Coque, CSS, polices et marque viennent du kit générique (C1) : un site qui
+  # ne déclare que repogo fonctionne, le kit arrive par cet import.
+  [[module.imports]]
+    path = "github.com/lowdit/lowdit-kit"
+
 [markup.goldmark.renderer]
   unsafe = true
 

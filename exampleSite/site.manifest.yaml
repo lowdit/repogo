@@ -12,13 +12,14 @@ profile:
   note: "Modèle publisher sur exampleSite ; les nouveaux sites du pack CR prennent le modèle hub (voir le gabarit comptes-rendus)."
 
 composition:
-  coque: minigo
+  coque: lowdit-kit
   moteurs: [repogo]
-  themeOrder: ["repogo", "minigo"]
+  themeOrder: ["repogo"]   # repogo importe le kit (C1)
 
+# Aucune version figée : en local, bin/hugo.work ; en CI, dernière version.
 modules:
-  github.com/lowdit/minigo: "v0.5.0"
-  github.com/lowdit/repogo: "v0.5.1"
+  github.com/lowdit/repogo: suivi
+  github.com/lowdit/lowdit-kit: suivi (import de repogo)
 
 runtime:
   hugo: ">=0.120.0"
@@ -35,8 +36,7 @@ quality:
 publish:
   host: github-pages
   baseURL: https://lowdit.github.io/repogo/
-  workflow: repogo/.github/workflows/pages.yml
+  workflow: repogo/.github/workflows/gh-pages.yml
 
-brand:
-  syncScript: lowdit-brand/scripts/sync-brand.sh
-  lastSynced: null
+# Marque : donnée du kit (data/lowdit/marque.yaml), surchargée par le site ;
+# aucune synchronisation de fichiers depuis lowdit-brand.
