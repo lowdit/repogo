@@ -1,3 +1,7 @@
+{{- /* Lecture d'une publication (masque du gabarit du kit, déclaré dans
+       data/lowdit/modules/repogo.yaml). Régions (lowdit/region) aux places
+       du kit : ouverture (fin de l'en-tête), corps (après le contenu),
+       marge (après l'article). */ -}}
 {{ define "main" }}
 <article class="repogo-article">
   <div class="with-sidebar">
@@ -19,12 +23,15 @@
     {{ if site.Params.lowdit.showDate | default true }}
       {{- with partial "lowdit/page-date.html" . -}}<p class="lowdit-desc">{{ . }}</p>{{- end -}}
     {{ end }}
+    {{- partial "lowdit/region.html" (dict "name" "ouverture" "page" .) }}
   </header>
   {{ partial "exports/links.html" . }}
   <div class="doc-body">
     {{ .Content }}
+    {{- partial "lowdit/region.html" (dict "name" "corps" "page" .) }}
   </div>
   </div>
   </div>
 </article>
+{{- partial "lowdit/region.html" (dict "name" "marge" "page" .) }}
 {{ end }}

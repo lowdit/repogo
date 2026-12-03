@@ -1,0 +1,24 @@
+/* Lecture d'une publication repogo (_default/single.html), quel que soit le
+   modèle du site. Feuille déclarée (data/lowdit/modules/repogo.yaml,
+   « feuilles »), rangée par le kit dans la couche `modeles`.
+   Les réglages propres au modèle publisher restent dans views/publisher.css. */
+
+/* Sommaire des chapitres. Repris de lowdit-kit (lowdit-shell.css, règle
+   dépréciée `.repogo-toc`, fil 4a du 2026-12-03). */
+.repogo-toc {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid color-mix(in srgb, var(--lowdit-color-text) 10%, transparent);
+}
+
+.repogo-toc ol {
+  margin: 0.5rem 0 0;
+  padding-left: 1.25rem;
+  line-height: 1.6;
+}
+
+/* Le premier élément du corps n'a pas de marge haute, quelle que soit la
+   couche de la feuille de documentation qui espace les titres. */
+.repogo-article .doc-body > :first-child {
+  margin-top: 0;
+}

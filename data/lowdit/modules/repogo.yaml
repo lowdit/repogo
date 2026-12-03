@@ -2,9 +2,18 @@
 # d'un module » ; lu par lowdit/modules). Un site surcharge un réglage par
 # [params.lowdit.models.<modèle>] (sheet, home…), sans recopier ce fichier.
 nom: repogo
-# Régions remplies par _default/single : en-tête de rapport, contenu, sommaire.
+# Régions posées par _default/single : en-tête de rapport, contenu, marge.
 regions: [ouverture, corps, marge]
+# Gabarits du kit remplacés (contrôle F4, lowdit-kit/docs/FRONTIERES.md).
+masque:
+  layouts/_default/single.html: >-
+    lecture d'une publication : sur-titre des auteurs avant le titre, liens
+    d'export, sommaire des chapitres en barre latérale ; pose les régions
+    ouverture, corps et marge
 modeles:
   publisher:
     accueil: home/publisher.html
     feuille: views/publisher
+# Feuilles de repogo, assemblées par le kit sur toute page.
+feuilles:
+  - { feuille: repogo/lecture, couche: modeles }

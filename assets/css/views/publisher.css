@@ -69,7 +69,9 @@ body:has(.repogo-article) {
   }
 }
 
-/* ——— Workspace ——— */
+/* ——— Workspace ———
+   Sur-titre, chapeau, épinglés et note sont des enfants de `.stack` : la
+   composition porte leur espacement (gap), la vue n'y pose pas de marge. */
 .pub-workspace__bar {
   display: flex;
   flex-wrap: wrap;
@@ -94,7 +96,6 @@ body:has(.repogo-article) {
   letter-spacing: var(--lowdit-tracking-eyebrow, 0.06em);
   text-transform: uppercase;
   color: var(--lowdit-accent-repogo);
-  margin: 0 0 var(--lowdit-space-2);
 }
 
 .pub-workspace__title {
@@ -106,7 +107,6 @@ body:has(.repogo-article) {
 }
 
 .pub-workspace__lead {
-  margin: var(--lowdit-space-2) 0 0;
   color: var(--lowdit-color-text-subtle);
   max-width: 42em;
   font-size: var(--lowdit-font-size-lead);
@@ -392,14 +392,12 @@ body:has(.repogo-article) {
 }
 
 .pub-workspace__note {
-  margin-top: var(--lowdit-space-4);
   font-size: var(--lowdit-font-size-sm);
   color: var(--lowdit-color-text-subtle);
 }
 
 /* ——— Épinglés : sélection dans la zone centrale (pas une liste à part) ——— */
 .pub-pinned {
-  margin-top: var(--lowdit-space-5);
   padding: var(--lowdit-space-4);
   background: color-mix(in srgb, var(--lowdit-accent-repogo) 6%, var(--lowdit-color-surface));
   border: 1px solid var(--lowdit-color-line);
