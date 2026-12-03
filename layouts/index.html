@@ -1,4 +1,5 @@
-{{- /* Accueil repogo : écran éditorial (parution mise en avant + catalogue). */ -}}
+{{- /* Accueil : celui du modèle du site (modeles.<nom>.accueil, data/lowdit/
+       modules/repogo.yaml ; lowdit/model), sinon l'écran éditorial. */ -}}
 {{ define "main" }}
-{{ partial "home/publisher.html" . }}
+{{ partial ((partial "lowdit/model.html" .).accueil | default "home/publisher.html") . }}
 {{ end }}

@@ -1,1 +1,111 @@
 toc-title: Table des matières
+
+# Modèle `rapport` (rapport d'audit, docs/MODELE-RAPPORT.md)
+rapport-eyebrow: Rapport d'audit d'accessibilité
+rapport-sommaire: Sommaire du rapport
+rapport-couverture: Couverture
+rapport-synthese: Synthèse
+rapport-parcours: Parcours et tâches
+rapport-constats: Constats confirmés
+rapport-plan: Plan de correction
+rapport-methode: Annexe — méthode
+rapport-declaration: Annexe — déclaration
+rapport-non-publies: Annexe — non-publiés
+rapport-client: Client
+rapport-referentiel: Référentiel
+rapport-niveau: Niveau d'audit
+rapport-date: Date
+rapport-auditeur: Auditeur·e référent·e
+rapport-mission: Mission
+rapport-avertissement: "Avertissement :"
+rapport-lire-synthese: Lire la synthèse
+rapport-non-renseigne: non renseigné
+rapport-non-calcule: non calculé
+rapport-non-mesure: non mesuré
+rapport-taux: "{{ .n }} {{ .unite }} sur {{ .d }} ({{ .pct }} %)"
+rapport-non-teste: "{{ .n }} non testé(s)"
+rapport-pages: pages
+rapport-parcours-unite: parcours
+rapport-constat: Constat
+rapport-constat-texte: Constat
+rapport-critere: Critère
+rapport-critere-min: critère
+rapport-gravite: Gravité
+rapport-gravite-critical: Critique
+rapport-gravite-major: Majeure
+rapport-gravite-minor: Mineure
+rapport-gravite-low: Faible
+rapport-bloquant: Bloquant
+rapport-bloquant-essential-information: information essentielle
+rapport-bloquant-process: processus
+rapport-non: non
+rapport-page: Page
+rapport-adresse: Adresse
+rapport-etat: État
+rapport-parcours-etape: Parcours et étape
+rapport-hors-parcours: hors parcours
+rapport-impact: Impact pour les personnes
+rapport-environnement: Environnement de test
+rapport-preuve: Preuve
+rapport-preuve-capture: Capture
+rapport-preuve-dom: Extrait du code
+rapport-preuve-steps: Étapes
+rapport-preuve-text: Description
+rapport-niveau-preuve: Niveau de preuve
+rapport-correction: Correction
+rapport-recommandation: Recommandation
+rapport-motif: Motif de correction
+rapport-effort: Effort
+rapport-effort-S: faible (S)
+rapport-effort-M: moyen (M)
+rapport-effort-L: important (L)
+rapport-effort-inconnu: Effort non estimé
+rapport-proprietaire: Propriétaire
+rapport-echeance: Échéance
+rapport-volet: Volet
+rapport-replication: Réplication
+rapport-signe-par: Signé par
+rapport-le: le
+rapport-avant-le: avant le
+rapport-constats-legende: "{{ .n }} constat(s) confirmé(s), blocages d'abord, puis par gravité"
+rapport-constats-lies: Constats liés
+rapport-aucun-constat: Aucun constat confirmé.
+rapport-blocages: Ce qui bloque
+rapport-parcours-bloque: Parcours bloqué
+rapport-aucun-blocage: Aucun blocage parmi les parcours et les constats publiés.
+rapport-par-gravite: Constats par gravité
+rapport-total-constats: "{{ .n }} constat(s) confirmé(s) au total. Un compte ne compense jamais un blocage."
+rapport-perimetre: Périmètre
+rapport-pages-echantillon: Pages de l'échantillon
+rapport-echantillon-parc: Échantillon dans le parc
+rapport-parc-non-inventorie: parc non inventorié, aucun taux sur l'ensemble du service
+rapport-parcours-testes: Parcours testés
+rapport-parcours-bloques: Parcours bloqués parmi les parcours testés
+rapport-premieres-actions: Trois premières actions
+rapport-aucune-action: Aucune piste de correction.
+rapport-ne-dit-pas: Ce que ce rapport ne dit pas
+rapport-ni-score: Ce rapport ne calcule ni taux de conformité, ni score, ni classement.
+rapport-teste: testé
+rapport-pas-teste: non testé
+rapport-testee: testée
+rapport-pas-testee: non testée
+rapport-bloque: bloqué
+rapport-pas-bloque: non bloqué
+rapport-aucune-etape: Aucune étape déclarée.
+rapport-aucun-parcours: Aucun parcours déclaré.
+rapport-strategie: Stratégie d'échantillonnage
+rapport-justification: Justification
+rapport-agregation: Règle d'agrégation
+rapport-pages-legende: "{{ .n }} page(s) de l'échantillon"
+rapport-outils: Outils
+rapport-outils-signal: Les outils automatiques et l'IA donnent des signaux ; seul un constat vérifié et signé par un humain est publié.
+rapport-sans-conformite: Éléments utiles à la déclaration d'accessibilité. Aucune mention de conformité n'est calculée.
+rapport-na-legende: "{{ .n }} critère(s) non applicable(s), avec leur justification"
+rapport-aucun-na: Aucun critère non applicable.
+rapport-non-publies-intro: Ce qui a été relevé sans être publié, en nombres seulement. Aucun texte de signal, de rejet ou de suggestion ne sort du dossier de mission.
+rapport-np-signal: Signaux d'outils
+rapport-np-rejected: Constats rejetés
+rapport-np-aiSuggestion: Suggestions d'IA
+rapport-np-outOfSample: Constats hors échantillon
+rapport-source: "Données :"
+rapport-genere-le: généré le

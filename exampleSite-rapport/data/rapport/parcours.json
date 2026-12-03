@@ -1,0 +1,20 @@
+[
+  {
+    "id": "depot",
+    "title": "Déposer une demande",
+    "tested": true,
+    "blocked": true,
+    "steps": [
+      { "id": "accueil", "title": "Trouver la démarche depuis l'accueil", "tested": true, "findingIds": ["C-001"] },
+      { "id": "identite", "title": "Saisir son identité", "tested": true, "findingIds": ["C-003"] },
+      { "id": "pieces", "title": "Joindre les pièces", "tested": false, "findingIds": [] }
+    ]
+  },
+  {
+    "id": "suivi",
+    "title": "Suivre une demande en cours",
+    "tested": false,
+    "blocked": false,
+    "steps": []
+  }
+]

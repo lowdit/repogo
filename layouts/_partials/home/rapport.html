@@ -1,0 +1,29 @@
+{{- /* Rapport d'audit — 1 · couverture (modèle `rapport`, docs/MODELE-RAPPORT.md).
+       Front matter de l'accueil : title, mission, date, disclaimer ;
+       data/rapport/perimetre.json : client, référentiel, niveau, auditeur·e. */ -}}
+{{- $per := index (hugo.Data.rapport | default dict) "perimetre" | default dict -}}
+<div class="rapport with-sidebar">
+  {{ partial "rapport/sommaire.html" . }}
+  <article class="rapport-page rapport-couverture">
+    <header class="lowdit-page-header">
+      <p class="lowdit-hero__eyebrow">{{ i18n "rapport-eyebrow" }}</p>
+      <h1>{{ .Title }}</h1>
+    </header>
+    <dl class="rapport-champs">
+      <div><dt>{{ i18n "rapport-client" }}</dt><dd>{{ $per.client | default (i18n "rapport-non-renseigne") }}</dd></div>
+      <div><dt>{{ i18n "rapport-referentiel" }}</dt><dd>{{ $per.referential | default (i18n "rapport-non-renseigne") }}</dd></div>
+      <div><dt>{{ i18n "rapport-niveau" }}</dt><dd>{{ $per.level | default (i18n "rapport-non-renseigne") }}</dd></div>
+      <div><dt>{{ i18n "rapport-date" }}</dt><dd>{{ with .Params.date }}<time datetime="{{ $.Date.Format "2006-01-02" }}">{{ $.Date | time.Format ":date_long" }}</time>{{ else }}{{ i18n "rapport-non-renseigne" }}{{ end }}</dd></div>
+      <div><dt>{{ i18n "rapport-auditeur" }}</dt><dd>{{ $per.auditor | default (i18n "rapport-non-renseigne") }}</dd></div>
+      {{- with .Params.mission }}
+      <div><dt>{{ i18n "rapport-mission" }}</dt><dd>{{ . }}</dd></div>
+      {{- end }}
+    </dl>
+    {{- with .Params.disclaimer }}
+    <p class="rapport-avertissement"><strong>{{ i18n "rapport-avertissement" }}</strong> {{ . }}</p>
+    {{- end }}
+    {{- with site.GetPage "/synthese" }}
+    <p><a class="lowdit-btn lowdit-btn--primary" href="{{ .RelPermalink }}">{{ i18n "rapport-lire-synthese" }}</a></p>
+    {{- end }}
+  </article>
+</div>

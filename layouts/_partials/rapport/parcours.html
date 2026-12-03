@@ -1,0 +1,27 @@
+{{- /* 3 · parcours et tâches : chaque parcours, testé ou non, bloqué ou non,
+       ses étapes et les constats rattachés (data/rapport/parcours.json). */ -}}
+{{- $parcours := index (hugo.Data.rapport | default dict) "parcours" | default slice -}}
+{{- range $parcours }}
+<section class="rapport-parcours" aria-labelledby="parcours-{{ .id | anchorize }}">
+  <h2 id="parcours-{{ .id | anchorize }}">{{ .title }}</h2>
+  <p class="rapport-parcours__etat">
+    {{- if eq .tested true }}{{ i18n "rapport-teste" }}{{ else if eq .tested false }}{{ i18n "rapport-pas-teste" }}{{ else }}{{ i18n "rapport-non-mesure" }}{{ end -}}
+    {{- if .blocked }} · <strong class="rapport-bloquant">{{ i18n "rapport-bloque" }}</strong>{{ else if eq .tested true }} · {{ i18n "rapport-pas-bloque" }}{{ end -}}
+  </p>
+  {{- with .steps }}
+  <ol class="rapport-etapes">
+    {{- range . }}
+    <li>
+      <span>{{ .title }}</span>
+      <span class="rapport-etape__etat">{{ if eq .tested false }}{{ i18n "rapport-pas-teste" }}{{ else if eq .tested true }}{{ i18n "rapport-teste" }}{{ end }}</span>
+      {{- with .findingIds }} <span>{{ i18n "rapport-constats-lies" }} : {{ partial "rapport/liens-constats.html" . }}</span>{{ end }}
+    </li>
+    {{- end }}
+  </ol>
+  {{- else }}
+  <p class="rapport-vide">{{ i18n "rapport-aucune-etape" }}</p>
+  {{- end }}
+</section>
+{{- else }}
+<p class="rapport-vide">{{ i18n "rapport-aucun-parcours" }}</p>
+{{- end }}

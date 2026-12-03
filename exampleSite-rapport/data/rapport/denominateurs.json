@@ -1,0 +1,8 @@
+{
+  "pages": { "tested": 4, "total": 5 },
+  "parc": { "sampled": 5, "inventoried": null },
+  "parcours": { "tested": 1, "declared": 2 },
+  "parcoursBloques": { "blocked": 1, "tested": 1 },
+  "constats": { "total": 3, "bySeverity": { "critical": 1, "major": 1, "minor": 1, "low": 0 } },
+  "nonPublies": { "signal": 42, "rejected": 6, "aiSuggestion": 3, "outOfSample": 1 }
+}

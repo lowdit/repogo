@@ -1,0 +1,13 @@
+{{- /* Les huit sections du rapport, dans l'ordre imposé
+       (lowdit-audit-kit/docs/GABARIT-RAPPORT-CLIENT.md §2) : chemin de la
+       page que le générateur écrit, clé de libellé (i18n). */ -}}
+{{- return slice
+  (dict "chemin" "/" "libelle" "rapport-couverture")
+  (dict "chemin" "/synthese" "libelle" "rapport-synthese")
+  (dict "chemin" "/parcours" "libelle" "rapport-parcours")
+  (dict "chemin" "/constats" "libelle" "rapport-constats")
+  (dict "chemin" "/plan" "libelle" "rapport-plan")
+  (dict "chemin" "/annexes/methode" "libelle" "rapport-methode")
+  (dict "chemin" "/annexes/declaration" "libelle" "rapport-declaration")
+  (dict "chemin" "/annexes/non-publies" "libelle" "rapport-non-publies")
+-}}

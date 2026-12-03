@@ -1,0 +1,31 @@
+{{- /* 4 · constats confirmés : une ligne par fiche, dans l'ordre du
+       générateur (weight : blocages, gravité, identifiant). */ -}}
+{{- with .RegularPages.ByWeight }}
+<div class="rapport-tableau" role="region" aria-labelledby="constats-legende" tabindex="0">
+  <table>
+    <caption id="constats-legende">{{ i18n "rapport-constats-legende" (dict "n" (len .)) }}</caption>
+    <thead>
+      <tr>
+        <th scope="col">{{ i18n "rapport-constat" }}</th>
+        <th scope="col">{{ i18n "rapport-critere" }}</th>
+        <th scope="col">{{ i18n "rapport-gravite" }}</th>
+        <th scope="col">{{ i18n "rapport-bloquant" }}</th>
+        <th scope="col">{{ i18n "rapport-page" }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{- range . }}
+      <tr>
+        <th scope="row"><a href="{{ .RelPermalink }}">{{ .Params.id }}</a></th>
+        <td>{{ .Params.criterion }}</td>
+        <td>{{ partial "rapport/gravite.html" .Params.severity }}</td>
+        <td>{{ with .Params.blocking }}{{ i18n (printf "rapport-bloquant-%s" .) | default . }}{{ else }}{{ i18n "rapport-non" }}{{ end }}</td>
+        <td class="rapport-url">{{ .Params.page }}</td>
+      </tr>
+      {{- end }}
+    </tbody>
+  </table>
+</div>
+{{- else }}
+<p class="rapport-vide">{{ i18n "rapport-aucun-constat" }}</p>
+{{- end }}

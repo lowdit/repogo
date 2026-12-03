@@ -1,0 +1,11 @@
+# Site d'un rapport d'audit, tel que lowdit-reports l'écrit
+# (lowdit-reports/docs/CONTRAT-GENERATEUR.md §3) : configuration, contenu et
+# données seulement. Données factices (exemple du modèle `rapport` de repogo).
+locale = "fr"
+# Un rapport n'a ni étiquettes ni flux.
+disableKinds = ["taxonomy", "term", "rss"]
+title = "Audit d'accessibilité — Portail des démarches (exemple)"
+theme = ["github.com/lowdit/repogo", "github.com/lowdit/lowdit-kit"]
+
+[params.lowdit]
+  model = "rapport"

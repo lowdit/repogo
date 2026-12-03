@@ -1,0 +1,18 @@
+{{- /* Sommaire du rapport : les huit sections, la page courante marquée. Une
+       section absente du site reste listée (sans lien) : rien n'est masqué. */ -}}
+{{- $courante := . -}}
+<nav class="rapport-sommaire" aria-labelledby="rapport-sommaire-titre">
+  <h2 id="rapport-sommaire-titre" class="rapport-sommaire__titre">{{ i18n "rapport-sommaire" }}</h2>
+  <ol>
+    {{- range partialCached "rapport/sections.html" "sections" }}
+    {{- $libelle := i18n .libelle }}
+    <li>
+      {{- with site.GetPage .chemin -}}
+      <a href="{{ .RelPermalink }}"{{ if eq .RelPermalink $courante.RelPermalink }} aria-current="page"{{ end }}>{{ $libelle }}</a>
+      {{- else -}}
+      <span>{{ $libelle }}</span>
+      {{- end -}}
+    </li>
+    {{- end }}
+  </ol>
+</nav>

@@ -1,0 +1,10 @@
+[
+  {
+    "id": "NA-002",
+    "criterion": "4.1",
+    "page": "https://portail.example/aide",
+    "summary": "Aucun média temporel sur la page.",
+    "auditor": "Camille Durand",
+    "decidedAt": "2026-11-21"
+  }
+]

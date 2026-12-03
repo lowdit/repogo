@@ -1,1 +1,111 @@
 toc-title: Table of contents
+
+# `rapport` model (accessibility audit report, docs/MODELE-RAPPORT.md)
+rapport-eyebrow: Accessibility audit report
+rapport-sommaire: Report contents
+rapport-couverture: Cover
+rapport-synthese: Summary
+rapport-parcours: Journeys and tasks
+rapport-constats: Confirmed findings
+rapport-plan: Remediation plan
+rapport-methode: Appendix — method
+rapport-declaration: Appendix — statement
+rapport-non-publies: Appendix — not published
+rapport-client: Client
+rapport-referentiel: Standard
+rapport-niveau: Audit level
+rapport-date: Date
+rapport-auditeur: Lead auditor
+rapport-mission: Engagement
+rapport-avertissement: "Disclaimer:"
+rapport-lire-synthese: Read the summary
+rapport-non-renseigne: not provided
+rapport-non-calcule: not computed
+rapport-non-mesure: not measured
+rapport-taux: "{{ .n }} {{ .unite }} out of {{ .d }} ({{ .pct }}%)"
+rapport-non-teste: "{{ .n }} not tested"
+rapport-pages: pages
+rapport-parcours-unite: journeys
+rapport-constat: Finding
+rapport-constat-texte: Finding
+rapport-critere: Criterion
+rapport-critere-min: criterion
+rapport-gravite: Severity
+rapport-gravite-critical: Critical
+rapport-gravite-major: Major
+rapport-gravite-minor: Minor
+rapport-gravite-low: Low
+rapport-bloquant: Blocking
+rapport-bloquant-essential-information: essential information
+rapport-bloquant-process: process
+rapport-non: no
+rapport-page: Page
+rapport-adresse: Address
+rapport-etat: Status
+rapport-parcours-etape: Journey and step
+rapport-hors-parcours: outside any journey
+rapport-impact: Impact on people
+rapport-environnement: Test environment
+rapport-preuve: Evidence
+rapport-preuve-capture: Screenshot
+rapport-preuve-dom: Code excerpt
+rapport-preuve-steps: Steps
+rapport-preuve-text: Description
+rapport-niveau-preuve: Evidence level
+rapport-correction: Remediation
+rapport-recommandation: Recommendation
+rapport-motif: Fix pattern
+rapport-effort: Effort
+rapport-effort-S: small (S)
+rapport-effort-M: medium (M)
+rapport-effort-L: large (L)
+rapport-effort-inconnu: Effort not estimated
+rapport-proprietaire: Owner
+rapport-echeance: Due date
+rapport-volet: Lane
+rapport-replication: Replication
+rapport-signe-par: Signed by
+rapport-le: on
+rapport-avant-le: by
+rapport-constats-legende: "{{ .n }} confirmed finding(s), blockers first, then by severity"
+rapport-constats-lies: Related findings
+rapport-aucun-constat: No confirmed finding.
+rapport-blocages: What blocks
+rapport-parcours-bloque: Blocked journey
+rapport-aucun-blocage: No blocker among the published journeys and findings.
+rapport-par-gravite: Findings by severity
+rapport-total-constats: "{{ .n }} confirmed finding(s) in total. A count never offsets a blocker."
+rapport-perimetre: Scope
+rapport-pages-echantillon: Sample pages
+rapport-echantillon-parc: Sample within the estate
+rapport-parc-non-inventorie: estate not inventoried, no rate for the whole service
+rapport-parcours-testes: Journeys tested
+rapport-parcours-bloques: Blocked journeys among those tested
+rapport-premieres-actions: First three actions
+rapport-aucune-action: No remediation item.
+rapport-ne-dit-pas: What this report does not say
+rapport-ni-score: This report computes no conformance rate, score or ranking.
+rapport-teste: tested
+rapport-pas-teste: not tested
+rapport-testee: tested
+rapport-pas-testee: not tested
+rapport-bloque: blocked
+rapport-pas-bloque: not blocked
+rapport-aucune-etape: No step declared.
+rapport-aucun-parcours: No journey declared.
+rapport-strategie: Sampling strategy
+rapport-justification: Rationale
+rapport-agregation: Aggregation rule
+rapport-pages-legende: "{{ .n }} sample page(s)"
+rapport-outils: Tools
+rapport-outils-signal: Automated tools and AI give signals; only a finding verified and signed by a person is published.
+rapport-sans-conformite: Items useful for the accessibility statement. No conformance claim is computed.
+rapport-na-legende: "{{ .n }} non-applicable criterion(s), with their rationale"
+rapport-aucun-na: No non-applicable criterion.
+rapport-non-publies-intro: What was recorded without being published, as counts only. No signal, rejection or suggestion text leaves the engagement folder.
+rapport-np-signal: Tool signals
+rapport-np-rejected: Rejected findings
+rapport-np-aiSuggestion: AI suggestions
+rapport-np-outOfSample: Out-of-sample findings
+rapport-source: "Data:"
+rapport-genere-le: generated on

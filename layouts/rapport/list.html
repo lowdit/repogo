@@ -1,0 +1,26 @@
+{{- /* Rubrique d'un rapport d'audit (type `rapport`) : constats (liste des
+       fiches) ou annexes. docs/MODELE-RAPPORT.md. */ -}}
+{{ define "main" }}
+<div class="rapport with-sidebar">
+  {{ partial "rapport/sommaire.html" . }}
+  <article class="rapport-page rapport-page--{{ .Section }}">
+    <header class="lowdit-page-header">
+      <h1>{{ .Title }}</h1>
+      {{- partial "lowdit/region.html" (dict "name" "ouverture" "page" .) }}
+    </header>
+    {{- with .Content }}
+    <div class="lowdit-body">{{ . }}</div>
+    {{- end }}
+    {{- if eq .Section "constats" }}
+    {{ partial "rapport/constats.html" . }}
+    {{- else }}
+    <ul class="rapport-liste">
+      {{- range .Pages.ByWeight }}
+      <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+      {{- end }}
+    </ul>
+    {{- end }}
+    {{- partial "lowdit/region.html" (dict "name" "liste" "page" .) }}
+  </article>
+</div>
+{{ end }}

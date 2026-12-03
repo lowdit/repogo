@@ -1,0 +1,14 @@
+{{- /* Un taux n'existe qu'avec ses nombres (gabarit §4) :
+       dict "n" <numérateur> "d" <dénominateur> "unite" <clé i18n du nom
+       compté, au pluriel> "reste" true (affiche aussi d − n « non testés »).
+       Sans numérateur ou dénominateur (null) : « non mesuré », jamais de taux. */ -}}
+{{- $n := .n -}}
+{{- $d := .d -}}
+{{- if and (ne $n nil) (ne $d nil) (gt (float $d) 0) -}}
+  {{- $pct := math.Round (mul (div (float $n) (float $d)) 100) -}}
+  {{- i18n "rapport-taux" (dict "n" (int $n) "d" (int $d) "pct" (int $pct) "unite" (i18n .unite)) -}}
+  {{- if .reste }} — {{ i18n "rapport-non-teste" (dict "n" (sub (int $d) (int $n))) }}{{ end -}}
+{{- else -}}
+  {{- i18n "rapport-non-mesure" -}}
+  {{- if ne $n nil }} ({{ int $n }} {{ i18n .unite }}){{ end -}}
+{{- end -}}

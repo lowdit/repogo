@@ -7,6 +7,37 @@ reçoivent les sites qui suivent `main`. Politique :
 
 ## Non publié
 
+### Cassé (2026-12-03, fil 4a)
+
+- **repogo importe le kit** (C1) : un site déclare `theme =
+  "github.com/lowdit/repogo"` seul. Où : sites en dossier `themes/` (blog,
+  sites clients) : le kit doit y être trouvé sous
+  `themes/github.com/lowdit/lowdit-kit`. Migrer : lien vers le kit, ou
+  passer en modules Hugo.
+- **Accent de module retiré** (D7) : `--lowdit-accent-repogo` → rôle
+  `--lowdit-color-accent` (violet au lieu du bleu `#2F6BFF`). Où : accueil
+  publisher, liens d'export. `--print-accent` (lu, jamais défini) retiré :
+  surcharger `--repogo-accent` dans `css/courrier/<org>.css`.
+- **Feuilles d'écran de l'impression** (`pagejs-`, `courrier-`,
+  `gazette-screen.css`) chargées en `media=all` avec `data-pagedjs-ignore`,
+  règles d'écran sous `@media screen`. Où : un site qui lie ces feuilles
+  lui-même. Migrer : même chargement.
+
+### Ajouté (2026-12-03, fil 4a)
+
+- **Modèle `rapport`** : rendu d'un rapport d'audit écrit par lowdit-reports
+  (site de données seules). Entrée attendue : `docs/MODELE-RAPPORT.md` ;
+  exemple : `exampleSite-rapport/`.
+- **Feuille déclarée `repogo/lecture`** (couche `modeles`) : reprend
+  `.repogo-toc` du kit (règle dépréciée côté kit, à retirer).
+- `_default/single.html` pose les régions `ouverture`, `corps`, `marge` ;
+  masque déclaré (`masque:`, F4). L'accueil suit `modeles.<nom>.accueil`.
+
+### Retiré (2026-12-03, fil 4a)
+
+- 0 `!important`, 0 `<style>` en ligne : couleurs de Chroma retirées avant la
+  pagination des rapports, priorité par spécificité ailleurs.
+
 ### Cassé
 
 - **Classe de modèle renommée** : la feuille `assets/css/views/*.css` cible

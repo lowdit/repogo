@@ -5,6 +5,7 @@ Thème Hugo **print** (Paged.js) de l’écosystème Lowdit : rapports, comptes 
 | Doc | Contenu |
 |-----|---------|
 | [`docs/PRINT.md`](docs/PRINT.md) | Routage `document`, front matter, CSS, tests |
+| [`docs/MODELE-RAPPORT.md`](docs/MODELE-RAPPORT.md) | Modèle `rapport` : rendu d'un rapport d'audit (données attendues) |
 | [`docs/CSS-UNIVERS.md`](docs/CSS-UNIVERS.md) | CSS Lowdit, compositions et exceptions locales |
 | [`docs/VISION.md`](docs/VISION.md) | Roadmap types (exam, Sligo, …) |
 | [`docs/EVOLUTION-EDITORIALE.md`](docs/EVOLUTION-EDITORIALE.md) | Livre/fascicule : site porteur vs moteur print |
@@ -14,6 +15,6 @@ Thème Hugo **print** (Paged.js) de l’écosystème Lowdit : rapports, comptes 
 | [`docs/TICKET-PDF-EVAL-01.md`](docs/TICKET-PDF-EVAL-01.md) | Incrément POC dompdf.js |
 | [`repogo/docs/COUCHES-SITE-PRINT.md`](repogo/docs/COUCHES-SITE-PRINT.md) | Séparation thème / site / org (multi-sites) |
 
-Site type : `theme = ["minigo", "repogo"]` (ou `higo` + `repogo` pour portail éditorial).  
-Design system : dépôt **`github.com/lowdit/lowdit-brand`** (tokens/polices — pas le contenu livre).  
+Site type : `theme = "github.com/lowdit/repogo"` — repogo importe le kit (coque, CSS, marque).  
+Exemples : `exampleSite/` (modèle `publisher`), `exampleSite-rapport/` (modèle `rapport`).  
 Peaux org et contenu dans le **repo site**, pas dans Repogo.

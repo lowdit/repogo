@@ -33,3 +33,8 @@
 [params.lowdit.models.publisher]
   gallerySort = "date"       # catalogue : parutions récentes d'abord
   gallerySummary = false
+
+# Pied du rapport (modèle `rapport`) : inscrit dans la région « pied » du kit ;
+# le partial ne rend rien pour un autre modèle.
+[params.lowdit.hooks.footer]
+  repogo-rapport = "rapport/pied.html"
