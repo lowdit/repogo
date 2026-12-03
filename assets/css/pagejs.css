@@ -6,8 +6,8 @@
   /* Surchargeables par css/print/{org}.css sur le site */
   --repogo-ink: var(--lowdit-color-text, #0B2545);
   --repogo-navy: var(--lowdit-color-text, #0B2545);
-  --repogo-link: var(--lowdit-accent-repogo, #2F6BFF);
-  --repogo-accent: var(--lowdit-accent-repogo, #2F6BFF);
+  --repogo-link: var(--lowdit-color-accent, #2F6BFF);
+  --repogo-accent: var(--lowdit-color-accent, #2F6BFF);
   --repogo-surface: var(--lowdit-color-background, #F7F6F2);
   --repogo-muted: var(--lowdit-color-text-subtle, #687280);
   --repogo-line: var(--lowdit-color-line, #E4E1DA);
@@ -644,11 +644,11 @@ caption {
 }
 
 #list-toc-generated .toc-element-level-2 {
-  font-size: var(--text-sm);
+  font-size: inherit;
 }
 
 #list-toc-generated .toc-element-level-1:before {
-  font-size: var(--text-sm);
+  font-size: inherit;
   font-weight: normal;
   position: relative;
 }

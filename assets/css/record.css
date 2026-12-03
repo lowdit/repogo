@@ -20,7 +20,7 @@ body.record .record-title {
   color: var(--lowdit-color-text);
   margin: 0 0 3mm;
   padding-bottom: 2mm;
-  border-bottom: 2px solid var(--print-accent, var(--repogo-accent, var(--lowdit-color-error)));
+  border-bottom: 2px solid var(--repogo-accent, var(--lowdit-color-error));
 }
 
 body.record .record-lead {
@@ -31,7 +31,7 @@ body.record .record-lead {
 
 body.record h2 {
   color: var(--lowdit-color-text);
-  border-left: 3px solid var(--print-accent, var(--repogo-accent, var(--lowdit-color-error)));
+  border-left: 3px solid var(--repogo-accent, var(--lowdit-color-error));
   padding-left: 3mm;
   margin-top: 6mm;
 }

@@ -6,7 +6,7 @@
     --color-pageBox: var(--lowdit-color-text-muted);
     --color-paper: white;
     --color-marginBox: transparent;
-    --color-main: var(--lowdit-accent-repogo);
+    --color-main: var(--lowdit-color-accent);
     --pagedjs-width: 1080px;
     --pagedjs-height: 1080px;
     --pagedjs-width-right: 1080px;
