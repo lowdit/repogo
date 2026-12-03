@@ -1,0 +1,83 @@
+{{- /* 2 · synthèse décideur (gabarit §2) : en clair, les blocages avant tout
+       compte, constats par gravité, périmètre avec ses nombres, trois
+       premières actions, ce que le rapport ne dit pas. */ -}}
+{{- $d := hugo.Data.rapport | default dict -}}
+{{- $per := index $d "perimetre" | default dict -}}
+{{- $den := index $d "denominateurs" | default dict -}}
+{{- $parcours := index $d "parcours" | default slice -}}
+{{- $plan := index $d "plan" | default slice -}}
+{{- with $per.plain_language_summary }}
+<p class="rapport-en-clair">{{ . }}</p>
+{{- end }}
+
+<section aria-labelledby="synthese-blocages">
+  <h2 id="synthese-blocages">{{ i18n "rapport-blocages" }}</h2>
+  {{- $bloques := where $parcours "blocked" true }}
+  {{- $fiches := slice }}
+  {{- with site.GetPage "/constats" }}{{ range .RegularPages.ByWeight }}{{ if .Params.blocking }}{{ $fiches = $fiches | append . }}{{ end }}{{ end }}{{ end }}
+  {{- if or $bloques $fiches }}
+  <ul>
+    {{- range $bloques }}
+    <li>{{ i18n "rapport-parcours-bloque" }} : <strong>{{ .title }}</strong></li>
+    {{- end }}
+    {{- range $fiches }}
+    <li><a href="{{ .RelPermalink }}">{{ .Params.id }}</a> ({{ i18n "rapport-critere-min" }} {{ .Params.criterion }}) — {{ .Params.impact | default .Summary | plainify }}</li>
+    {{- end }}
+  </ul>
+  {{- else }}
+  <p class="rapport-vide">{{ i18n "rapport-aucun-blocage" }}</p>
+  {{- end }}
+</section>
+
+<section aria-labelledby="synthese-gravite">
+  <h2 id="synthese-gravite">{{ i18n "rapport-par-gravite" }}</h2>
+  {{- $c := $den.constats | default dict }}
+  {{- with $c.bySeverity }}
+  <dl class="rapport-comptes">
+    {{- range $g := slice "critical" "major" "minor" "low" }}
+    <div><dt>{{ partial "rapport/gravite.html" $g }}</dt><dd>{{ index $c.bySeverity $g | default 0 }}</dd></div>
+    {{- end }}
+  </dl>
+  {{- end }}
+  <p>{{ i18n "rapport-total-constats" (dict "n" (int ($c.total | default 0))) }}</p>
+</section>
+
+<section aria-labelledby="synthese-perimetre">
+  <h2 id="synthese-perimetre">{{ i18n "rapport-perimetre" }}</h2>
+  {{- $pg := $den.pages | default dict }}
+  {{- $pc := $den.parcours | default dict }}
+  {{- $pb := $den.parcoursBloques | default dict }}
+  {{- $parc := $den.parc | default dict }}
+  <dl class="rapport-champs">
+    <div><dt>{{ i18n "rapport-pages-echantillon" }}</dt><dd>{{ partial "rapport/taux.html" (dict "n" $pg.tested "d" $pg.total "reste" true "unite" "rapport-pages") }}</dd></div>
+    <div><dt>{{ i18n "rapport-echantillon-parc" }}</dt><dd>{{ partial "rapport/taux.html" (dict "n" $parc.sampled "d" $parc.inventoried "unite" "rapport-pages") }}{{ if eq $parc.inventoried nil }} — {{ i18n "rapport-parc-non-inventorie" }}{{ end }}</dd></div>
+    <div><dt>{{ i18n "rapport-parcours-testes" }}</dt><dd>{{ partial "rapport/taux.html" (dict "n" $pc.tested "d" $pc.declared "reste" true "unite" "rapport-parcours-unite") }}</dd></div>
+    <div><dt>{{ i18n "rapport-parcours-bloques" }}</dt><dd>{{ partial "rapport/taux.html" (dict "n" $pb.blocked "d" $pb.tested "unite" "rapport-parcours-unite") }}</dd></div>
+  </dl>
+</section>
+
+<section aria-labelledby="synthese-actions">
+  <h2 id="synthese-actions">{{ i18n "rapport-premieres-actions" }}</h2>
+  {{- with first 3 $plan }}
+  <ol>
+    {{- range . }}
+    <li><strong>{{ .title }}</strong>{{ with .findingIds }} ({{ partial "rapport/liens-constats.html" . }}){{ end }}{{ with .effort }} — {{ i18n "rapport-effort" | lower }} {{ i18n (printf "rapport-effort-%s" .) | default . }}{{ end }}{{ with .owner }} — {{ . }}{{ end }}{{ with .dueDate }}, {{ i18n "rapport-avant-le" }} <time datetime="{{ . }}">{{ . }}</time>{{ end }}</li>
+    {{- end }}
+  </ol>
+  {{- else }}
+  <p class="rapport-vide">{{ i18n "rapport-aucune-action" }}</p>
+  {{- end }}
+</section>
+
+<section aria-labelledby="synthese-limites">
+  <h2 id="synthese-limites">{{ i18n "rapport-ne-dit-pas" }}</h2>
+  <ul>
+    <li>{{ i18n "rapport-ni-score" }}</li>
+    {{- with $per.sample }}{{ range .limits }}
+    <li>{{ . }}</li>
+    {{- end }}{{ end }}
+    {{- range $per.warnings }}
+    <li>{{ . }}</li>
+    {{- end }}
+  </ul>
+</section>

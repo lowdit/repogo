@@ -1,0 +1,19 @@
+{{- /* 7 · annexe déclaration : critères non applicables justifiés
+       (data/rapport/non-applicables.json), sans mention de conformité. */ -}}
+{{- $na := index (hugo.Data.rapport | default dict) "non-applicables" | default slice -}}
+<p>{{ i18n "rapport-sans-conformite" }}</p>
+{{- with $na }}
+<div class="rapport-tableau" role="region" aria-labelledby="na-legende" tabindex="0">
+  <table>
+    <caption id="na-legende">{{ i18n "rapport-na-legende" (dict "n" (len .)) }}</caption>
+    <thead><tr><th scope="col">{{ i18n "rapport-critere" }}</th><th scope="col">{{ i18n "rapport-page" }}</th><th scope="col">{{ i18n "rapport-justification" }}</th><th scope="col">{{ i18n "rapport-signe-par" }}</th></tr></thead>
+    <tbody>
+      {{- range . }}
+      <tr><th scope="row">{{ .criterion }}</th><td class="rapport-url">{{ .page }}</td><td>{{ .summary }}</td><td>{{ .auditor }}{{ with .decidedAt }}, <time datetime="{{ . }}">{{ . }}</time>{{ end }}</td></tr>
+      {{- end }}
+    </tbody>
+  </table>
+</div>
+{{- else }}
+<p class="rapport-vide">{{ i18n "rapport-aucun-na" }}</p>
+{{- end }}

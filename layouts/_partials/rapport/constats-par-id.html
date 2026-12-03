@@ -1,0 +1,8 @@
+{{- /* Fiches publiées, par identifiant (front matter « id »). */ -}}
+{{- $m := dict -}}
+{{- with site.GetPage "/constats" -}}
+  {{- range $p := .RegularPages -}}
+    {{- with $p.Params.id }}{{ $m = merge $m (dict . $p) }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $m -}}

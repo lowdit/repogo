@@ -1,0 +1,241 @@
+/* Modèle rapport — rapport d'audit écrit par lowdit-reports, rendu par
+   repogo (docs/MODELE-RAPPORT.md). Feuille du modèle (couche `modeles`) :
+   rôles et jetons du kit seulement, aucune valeur de marque. */
+
+.lowdit--model-rapport .lowdit-main,
+.rapport-pied {
+  max-width: var(--lowdit-content-wide);
+}
+
+/* ——— Sommaire du rapport ——— */
+.rapport-sommaire {
+  font-size: var(--lowdit-font-size-sm);
+}
+
+.rapport-sommaire__titre {
+  margin: 0 0 var(--lowdit-space-2);
+  font-size: var(--lowdit-font-size-sm);
+  letter-spacing: var(--lowdit-tracking-label);
+  text-transform: uppercase;
+}
+
+.rapport-sommaire ol {
+  margin: 0;
+  padding-inline-start: 1.25rem;
+  line-height: var(--lowdit-line-body);
+}
+
+.rapport-sommaire [aria-current="page"] {
+  font-weight: 700;
+  text-decoration: none;
+}
+
+@media (min-width: 56rem) {
+  .rapport-sommaire {
+    position: sticky;
+    top: var(--lowdit-anchor-offset);
+    align-self: start;
+  }
+}
+
+/* ——— Page ——— */
+.rapport-page > * + *,
+.rapport-page section > * + * {
+  margin-block-start: var(--lowdit-space-4);
+}
+
+.rapport-page > section {
+  margin-block-start: var(--lowdit-space-6);
+}
+
+.rapport-en-clair {
+  font-size: var(--lowdit-font-size-lead);
+  line-height: var(--lowdit-line-body);
+}
+
+.rapport-vide {
+  color: var(--lowdit-color-text-muted);
+}
+
+.rapport-avertissement {
+  padding: var(--lowdit-space-3) var(--lowdit-space-4);
+  background: var(--lowdit-color-surface);
+  border-inline-start: 4px solid var(--lowdit-color-warning-line);
+}
+
+/* ——— Champs (fiche, couverture, méthode) ——— */
+.rapport-champs {
+  display: grid;
+  margin: 0;
+}
+
+.rapport-champs > div {
+  display: grid;
+  grid-template-columns: minmax(9rem, 14rem) 1fr;
+  gap: var(--lowdit-space-1) var(--lowdit-space-4);
+  padding-block: var(--lowdit-space-2);
+  border-bottom: 1px solid var(--lowdit-color-line);
+}
+
+.rapport-champs dt {
+  font-weight: 700;
+}
+
+.rapport-champs dd {
+  margin: 0;
+}
+
+@media (max-width: 40rem) {
+  .rapport-champs > div {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ——— Comptes (gravités, non-publiés) : des nombres, jamais un score ——— */
+.rapport-comptes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lowdit-space-3);
+  margin: 0;
+}
+
+.rapport-comptes > div {
+  min-width: 9rem;
+  padding: var(--lowdit-space-3) var(--lowdit-space-4);
+  background: var(--lowdit-color-surface);
+  border: 1px solid var(--lowdit-color-line);
+  border-radius: var(--lowdit-radius-md);
+}
+
+.rapport-comptes dd {
+  margin: var(--lowdit-space-1) 0 0;
+  font-size: var(--lowdit-font-size-lead);
+  font-weight: 700;
+}
+
+/* ——— Gravité, blocage : le libellé porte le sens, la couleur le double ——— */
+.rapport-gravite {
+  padding-inline: var(--lowdit-space-2);
+  border-inline-start: 4px solid var(--lowdit-color-line-strong);
+  font-weight: 700;
+}
+
+.rapport-gravite[data-gravite="critical"] {
+  border-inline-start-color: var(--lowdit-color-error-line);
+}
+
+.rapport-gravite[data-gravite="major"] {
+  border-inline-start-color: var(--lowdit-color-warning-line);
+}
+
+.rapport-bloquant {
+  color: var(--lowdit-color-error);
+  font-weight: 700;
+}
+
+.rapport-fiche__statut {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lowdit-space-3);
+}
+
+.rapport-niveau-preuve,
+.rapport-signature,
+.rapport-parcours__etat {
+  color: var(--lowdit-color-text-muted);
+}
+
+.rapport-etapes li + li {
+  margin-block-start: var(--lowdit-space-2);
+}
+
+.rapport-etapes li > span + span::before {
+  content: " · ";
+}
+
+.rapport-action {
+  padding-block: var(--lowdit-space-3);
+  border-bottom: 1px solid var(--lowdit-color-line);
+}
+
+.rapport-action h3 {
+  margin: 0;
+}
+
+/* ——— Tableaux (constats, pages, non applicables) ——— */
+.rapport-tableau {
+  overflow-x: auto;
+}
+
+/* Tableau de données : sur un écran étroit, il défile dans sa région (focusable)
+   plutôt que d'écraser ses colonnes ; la légende reste visible. */
+.rapport-tableau table {
+  width: 100%;
+  min-width: 34rem;
+  border-collapse: collapse;
+}
+
+.rapport-tableau caption {
+  position: sticky;
+  left: 0;
+  max-inline-size: min(100%, calc(100vw - 2rem));
+  padding-block-end: var(--lowdit-space-2);
+  font-weight: 700;
+  text-align: start;
+}
+
+.rapport-url {
+  min-width: 12rem;
+}
+
+.rapport-tableau :is(th, td) {
+  padding: var(--lowdit-space-2);
+  border-bottom: 1px solid var(--lowdit-color-line);
+  text-align: start;
+  vertical-align: top;
+}
+
+.rapport-url {
+  overflow-wrap: anywhere;
+}
+
+.rapport-gravite,
+.rapport-bloquant {
+  white-space: nowrap;
+}
+
+/* ——— Pied : avertissement et source des données ——— */
+.rapport-pied {
+  margin: var(--lowdit-space-6) auto 0;
+  padding: var(--lowdit-space-4) clamp(1rem, 4vw, 2rem) var(--lowdit-space-6);
+  border-top: 1px solid var(--lowdit-color-line);
+  color: var(--lowdit-color-text-muted);
+  font-size: var(--lowdit-font-size-sm);
+}
+
+.rapport-pied > * + * {
+  margin-block-start: var(--lowdit-space-2);
+}
+
+.rapport-pied__empreintes {
+  padding: 0;
+  list-style: none;
+}
+
+/* ——— Impression du navigateur ——— */
+@media print {
+  .lowdit-header,
+  .rapport-sommaire {
+    display: none;
+  }
+
+  .rapport-tableau {
+    overflow: visible;
+  }
+
+  .rapport-champs > div,
+  .rapport-action,
+  .rapport-tableau tr {
+    break-inside: avoid;
+  }
+}

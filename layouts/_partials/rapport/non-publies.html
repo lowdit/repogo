@@ -1,0 +1,9 @@
+{{- /* 8 · journal des non-publiés : des nombres seulement (gabarit §2,
+       décision G1). Aucun texte de signal, de rejet ni de suggestion. */ -}}
+{{- $np := (index (hugo.Data.rapport | default dict) "denominateurs" | default dict).nonPublies | default dict -}}
+<p>{{ i18n "rapport-non-publies-intro" }}</p>
+<dl class="rapport-comptes">
+  {{- range $k := slice "signal" "rejected" "aiSuggestion" "outOfSample" }}
+  <div><dt>{{ i18n (printf "rapport-np-%s" $k) }}</dt>{{ $v := index $np $k }}<dd>{{ if eq $v nil }}{{ i18n "rapport-non-mesure" }}{{ else }}{{ int $v }}{{ end }}</dd></div>
+  {{- end }}
+</dl>

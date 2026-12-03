@@ -1,0 +1,24 @@
+{{- /* Pied du rapport (région « pied » du kit, inscrite par repogo) :
+       avertissement de la mission, puis la source des données. Rien pour un
+       autre modèle. */ -}}
+{{- if eq (partial "lowdit/resolve-model.html" .) "rapport" -}}
+{{- $src := index (hugo.Data.rapport | default dict) "source" | default dict -}}
+<footer class="rapport-pied">
+  {{- with site.Home.Params.disclaimer }}
+  <p class="rapport-pied__avertissement">{{ . }}</p>
+  {{- end }}
+  <p class="rapport-pied__source">
+    {{- i18n "rapport-source" }}
+    {{- with $src.schema }} {{ . }}{{ end }}{{ with $src.schemaVersion }} {{ . }}{{ end -}}
+    {{- with $src.generator }} · {{ .name }} {{ .version }}{{ end -}}
+    {{- with $src.generatedAt }} · {{ i18n "rapport-genere-le" }} {{ . }}{{ end -}}
+  </p>
+  {{- with $src.sha256 }}
+  <ul class="rapport-pied__empreintes">
+    {{- range $f, $h := . }}
+    <li><span>{{ $f }}</span> <code>sha256 {{ substr $h 0 12 }}…</code></li>
+    {{- end }}
+  </ul>
+  {{- end }}
+</footer>
+{{- end -}}

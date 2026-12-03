@@ -1,0 +1,30 @@
+{{- /* 5 · plan de correction, regroupé par effort (S, M, L, puis sans effort) ;
+       seules les pistes liées à un constat publié (data/rapport/plan.json). */ -}}
+{{- $plan := index (hugo.Data.rapport | default dict) "plan" | default slice -}}
+{{- if $plan }}
+{{- range $e := slice "S" "M" "L" "" }}
+{{- $groupe := slice }}
+{{- range $plan }}{{ if eq (.effort | default "") $e }}{{ $groupe = $groupe | append . }}{{ end }}{{ end }}
+{{- with $groupe }}
+<section aria-labelledby="plan-effort-{{ $e | default "aucun" | lower }}">
+  <h2 id="plan-effort-{{ $e | default "aucun" | lower }}">{{ if $e }}{{ i18n "rapport-effort" }} : {{ i18n (printf "rapport-effort-%s" $e) }}{{ else }}{{ i18n "rapport-effort-inconnu" }}{{ end }}</h2>
+  {{- range . }}
+  <article class="rapport-action">
+    <h3>{{ .title }}</h3>
+    {{- with .description }}<p>{{ . }}</p>{{ end }}
+    <dl class="rapport-champs">
+      <div><dt>{{ i18n "rapport-constats-lies" }}</dt><dd>{{ partial "rapport/liens-constats.html" (.findingIds | default slice) }}</dd></div>
+      <div><dt>{{ i18n "rapport-proprietaire" }}</dt><dd>{{ .owner | default (i18n "rapport-non-renseigne") }}</dd></div>
+      <div><dt>{{ i18n "rapport-echeance" }}</dt><dd>{{ with .dueDate }}<time datetime="{{ . }}">{{ . }}</time>{{ else }}{{ i18n "rapport-non-renseigne" }}{{ end }}</dd></div>
+      {{- with .patternRef }}
+      <div><dt>{{ i18n "rapport-motif" }}</dt><dd>{{ . }}</dd></div>
+      {{- end }}
+    </dl>
+  </article>
+  {{- end }}
+</section>
+{{- end }}
+{{- end }}
+{{- else }}
+<p class="rapport-vide">{{ i18n "rapport-aucune-action" }}</p>
+{{- end }}

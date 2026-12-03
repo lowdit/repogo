@@ -20,3 +20,6 @@ hugo.linux
 .vscode
 # Modules Hugo : versions résolues par la CI (dernière version), jamais figées ici.
 go.sum
+exampleSite-rapport/public/
+exampleSite-rapport/resources/
+exampleSite-rapport/.hugo_build.lock

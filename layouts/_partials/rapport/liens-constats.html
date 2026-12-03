@@ -1,0 +1,7 @@
+{{- /* Liste d'identifiants de constats → liens vers les fiches publiées
+       (un identifiant sans fiche reste affiché, sans lien). */ -}}
+{{- $index := partialCached "rapport/constats-par-id.html" "constats" -}}
+{{- range $i, $id := . -}}
+  {{- if $i }}, {{ end -}}
+  {{- with index $index $id -}}<a href="{{ .RelPermalink }}">{{ $id }}</a>{{- else -}}{{ $id }}{{- end -}}
+{{- end -}}

@@ -1,0 +1,24 @@
+[
+  {
+    "title": "Rendre les erreurs du formulaire perceptibles",
+    "findingIds": ["C-003"],
+    "effort": "M",
+    "owner": "Équipe front",
+    "dueDate": "2027-01-15",
+    "patternRef": "formulaire-erreurs",
+    "description": "Résumé d'erreurs annoncé, messages liés aux champs, focus sur le premier champ en erreur."
+  },
+  {
+    "title": "Nommer les images-liens",
+    "findingIds": ["C-001"],
+    "effort": "S",
+    "owner": "Équipe contenu",
+    "description": "Alternative qui dit la destination du lien."
+  },
+  {
+    "title": "Revoir le contraste des textes secondaires",
+    "findingIds": ["C-007"],
+    "effort": "S",
+    "description": "Passer les textes d'aide sur un gris de contraste 4,5:1 au moins."
+  }
+]

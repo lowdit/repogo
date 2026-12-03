@@ -1,0 +1,31 @@
+{
+  "title": "Audit d'accessibilité — Portail des démarches",
+  "client": "Collectivité exemple",
+  "referential": "RGAA 4.1.2",
+  "level": "audit complet sur échantillon",
+  "auditor": "Camille Durand",
+  "plain_language_summary": "Le dépôt d'une demande est bloqué pour les personnes qui utilisent un lecteur d'écran, à l'étape de saisie de l'identité. Les autres défauts relevés gênent sans empêcher la démarche.",
+  "sample": {
+    "strategy": "parcours principal et pages les plus consultées",
+    "justification": "Le dépôt d'une demande est la tâche pour laquelle le service existe.",
+    "pages": [
+      { "url": "https://portail.example/", "title": "Accueil", "tested": true },
+      { "url": "https://portail.example/demande/etape-1", "title": "Demande, étape 1", "tested": true },
+      { "url": "https://portail.example/demande/etape-2", "title": "Demande, étape 2", "tested": true },
+      { "url": "https://portail.example/demande/etape-3", "title": "Demande, étape 3", "tested": false },
+      { "url": "https://portail.example/aide", "title": "Aide", "tested": true }
+    ],
+    "limits": [
+      "L'étape 3 n'a pas pu être atteinte : le blocage de l'étape 2 empêche de la tester avec un lecteur d'écran.",
+      "Les documents PDF téléchargeables ne sont pas dans l'échantillon."
+    ]
+  },
+  "coverage": { "sampled_url_count": 5, "inventoried_url_count": null },
+  "warnings": [ "Le parc n'est pas inventorié : aucun taux sur l'ensemble du service n'est publié." ],
+  "environment": [ "Firefox 133 et NVDA 2024.4 (Windows 11)", "Safari 18 et VoiceOver (macOS 15)" ],
+  "aggregation": "Un constat est compté une fois, sur la première page de l'échantillon où il apparaît.",
+  "tools": [
+    { "name": "axe-core", "role": "signal : repérage, jamais une preuve" },
+    { "name": "Lecteurs d'écran", "role": "vérification humaine" }
+  ]
+}

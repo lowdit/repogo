@@ -1,0 +1,7 @@
+{{- /* Titre d'une page du rapport ; une fiche n'a pas de « title » : elle est
+       nommée par son identifiant et son critère. */ -}}
+{{- if and (eq .Section "constats") .IsPage -}}
+  {{- i18n "rapport-constat" }} {{ .Params.id }} · {{ i18n "rapport-critere-min" }} {{ .Params.criterion -}}
+{{- else -}}
+  {{- .Title -}}
+{{- end -}}

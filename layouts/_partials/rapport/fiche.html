@@ -1,0 +1,70 @@
+{{- /* 4 · fiche d'un constat confirmé (gabarit §3). Seuls les champs listés
+       ici sont affichés : un champ inconnu du front matter ne sort jamais.
+       Corps de la page = `summary` (Markdown, sans HTML). */ -}}
+{{- $p := .Params -}}
+{{- $nr := i18n "rapport-non-renseigne" -}}
+<header class="lowdit-page-header rapport-fiche__tete">
+  <h1>{{ partial "rapport/titre.html" . }}</h1>
+  <p class="rapport-fiche__statut">
+    {{ partial "rapport/gravite.html" $p.severity }}
+    {{- with $p.blocking }} <span class="rapport-bloquant">{{ i18n "rapport-bloquant" }} : {{ i18n (printf "rapport-bloquant-%s" .) | default . }}</span>{{ end }}
+  </p>
+</header>
+<section aria-labelledby="fiche-constat">
+  <h2 id="fiche-constat">{{ i18n "rapport-constat-texte" }}</h2>
+  <div class="lowdit-body">{{ .Content }}</div>
+  <dl class="rapport-champs">
+    <div><dt>{{ i18n "rapport-page" }}</dt><dd class="rapport-url">{{ with $p.page }}<a href="{{ . }}">{{ . }}</a>{{ else }}{{ $nr }}{{ end }}</dd></div>
+    <div><dt>{{ i18n "rapport-parcours-etape" }}</dt><dd>
+      {{- with $p.journeyId -}}
+        {{- $jid := . -}}
+        {{- $j := "" -}}
+        {{- range index (hugo.Data.rapport | default dict) "parcours" }}{{ if eq .id $jid }}{{ $j = . }}{{ end }}{{ end -}}
+        {{- with $j }}{{ .title }}{{ else }}{{ $jid }}{{ end -}}
+        {{- with $p.journeyStep }} · {{ $s := . }}{{ $t := . }}{{ with $j }}{{ range .steps }}{{ if eq .id $s }}{{ $t = .title }}{{ end }}{{ end }}{{ end }}{{ $t }}{{ end -}}
+      {{- else -}}{{ i18n "rapport-hors-parcours" }}{{- end -}}
+    </dd></div>
+    {{- with $p.impact }}
+    <div><dt>{{ i18n "rapport-impact" }}</dt><dd>{{ . }}</dd></div>
+    {{- end }}
+    {{- with $p.atEnvironment }}
+    <div><dt>{{ i18n "rapport-environnement" }}</dt><dd>{{ . }}</dd></div>
+    {{- end }}
+  </dl>
+</section>
+<section aria-labelledby="fiche-preuve">
+  <h2 id="fiche-preuve">{{ i18n "rapport-preuve" }}</h2>
+  {{- with $p.evidence }}
+    {{- if reflect.IsSlice . }}
+  <ul>
+      {{- range . }}
+    <li>{{ with .type }}<strong>{{ i18n (printf "rapport-preuve-%s" .) | default . }}</strong> {{ end }}{{ .text | default .path }}</li>
+      {{- end }}
+  </ul>
+    {{- else }}
+  <p>{{ . }}</p>
+    {{- end }}
+  {{- else }}
+  <p>{{ $nr }}</p>
+  {{- end }}
+  <p class="rapport-niveau-preuve">{{ i18n "rapport-niveau-preuve" }} : <strong>{{ $p.proofLevel | default (i18n "rapport-non-calcule") }}</strong></p>
+</section>
+<section aria-labelledby="fiche-correction">
+  <h2 id="fiche-correction">{{ i18n "rapport-correction" }}</h2>
+  <dl class="rapport-champs">
+    <div><dt>{{ i18n "rapport-recommandation" }}</dt><dd>{{ $p.recommendation | default $nr }}</dd></div>
+    {{- with $p.patternRef }}
+    <div><dt>{{ i18n "rapport-motif" }}</dt><dd>{{ . }}</dd></div>
+    {{- end }}
+    <div><dt>{{ i18n "rapport-effort" }}</dt><dd>{{ with $p.effort }}{{ i18n (printf "rapport-effort-%s" .) | default . }}{{ else }}{{ $nr }}{{ end }}</dd></div>
+    <div><dt>{{ i18n "rapport-proprietaire" }}</dt><dd>{{ $p.owner | default $nr }}</dd></div>
+    <div><dt>{{ i18n "rapport-echeance" }}</dt><dd>{{ with $p.dueDate }}<time datetime="{{ . }}">{{ . }}</time>{{ else }}{{ $nr }}{{ end }}</dd></div>
+    {{- with $p.lane }}
+    <div><dt>{{ i18n "rapport-volet" }}</dt><dd>{{ . }}</dd></div>
+    {{- end }}
+    {{- with $p.replication }}
+    <div><dt>{{ i18n "rapport-replication" }}</dt><dd>{{ . }}</dd></div>
+    {{- end }}
+  </dl>
+</section>
+<p class="rapport-signature">{{ i18n "rapport-signe-par" }} {{ $p.auditor | default $nr }}{{ with $p.decidedAt }}, {{ i18n "rapport-le" }} <time datetime="{{ . }}">{{ . }}</time>{{ end }}</p>

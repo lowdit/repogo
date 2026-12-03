@@ -1,0 +1,5 @@
+{{- /* Libellé d'une gravité : enum 1.1 (critical · major · minor · low),
+       sinon le texte libre de 1.0.0 tel quel. Jamais la couleur seule. */ -}}
+{{- $g := . | default "" -}}
+{{- $cle := printf "rapport-gravite-%s" $g -}}
+<span class="rapport-gravite" data-gravite="{{ $g }}">{{ i18n $cle | default $g }}</span>

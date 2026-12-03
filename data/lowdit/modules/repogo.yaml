@@ -14,6 +14,11 @@ modeles:
   publisher:
     accueil: home/publisher.html
     feuille: views/publisher
+  # Rapport d'audit écrit par lowdit-reports (site de données seules) :
+  # docs/MODELE-RAPPORT.md. Pages en type `rapport` (cascade de l'accueil).
+  rapport:
+    accueil: home/rapport.html
+    feuille: views/rapport
 # Feuilles de repogo, assemblées par le kit sur toute page.
 feuilles:
   - { feuille: repogo/lecture, couche: modeles }

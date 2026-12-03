@@ -1,0 +1,42 @@
+{{- /* 6 · annexe méthode (data/rapport/perimetre.json, lecture de scope.yaml). */ -}}
+{{- $per := index (hugo.Data.rapport | default dict) "perimetre" | default dict -}}
+{{- $nr := i18n "rapport-non-renseigne" -}}
+<dl class="rapport-champs">
+  <div><dt>{{ i18n "rapport-referentiel" }}</dt><dd>{{ $per.referential | default $nr }}</dd></div>
+  <div><dt>{{ i18n "rapport-niveau" }}</dt><dd>{{ $per.level | default $nr }}</dd></div>
+  <div><dt>{{ i18n "rapport-strategie" }}</dt><dd>{{ with $per.sample }}{{ .strategy | default $nr }}{{ else }}{{ $nr }}{{ end }}</dd></div>
+  <div><dt>{{ i18n "rapport-justification" }}</dt><dd>{{ with $per.sample }}{{ .justification | default $nr }}{{ else }}{{ $nr }}{{ end }}</dd></div>
+  <div><dt>{{ i18n "rapport-agregation" }}</dt><dd>{{ $per.aggregation | default $nr }}</dd></div>
+</dl>
+
+<section aria-labelledby="methode-pages">
+  <h2 id="methode-pages">{{ i18n "rapport-pages-echantillon" }}</h2>
+  {{- with $per.sample }}{{ with .pages }}
+  <div class="rapport-tableau" role="region" aria-labelledby="methode-pages-legende" tabindex="0">
+    <table>
+      <caption id="methode-pages-legende">{{ i18n "rapport-pages-legende" (dict "n" (len .)) }}</caption>
+      <thead><tr><th scope="col">{{ i18n "rapport-page" }}</th><th scope="col">{{ i18n "rapport-adresse" }}</th><th scope="col">{{ i18n "rapport-etat" }}</th></tr></thead>
+      <tbody>
+        {{- range . }}
+        <tr><th scope="row">{{ .title | default .url }}</th><td class="rapport-url">{{ .url }}</td><td>{{ if eq .tested true }}{{ i18n "rapport-testee" }}{{ else if eq .tested false }}{{ i18n "rapport-pas-testee" }}{{ else }}{{ i18n "rapport-non-mesure" }}{{ end }}</td></tr>
+        {{- end }}
+      </tbody>
+    </table>
+  </div>
+  {{- else }}<p class="rapport-vide">{{ $nr }}</p>{{ end }}{{ else }}<p class="rapport-vide">{{ $nr }}</p>{{ end }}
+</section>
+
+<section aria-labelledby="methode-environnement">
+  <h2 id="methode-environnement">{{ i18n "rapport-environnement" }}</h2>
+  {{- with $per.environment }}
+  <ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
+  {{- else }}<p class="rapport-vide">{{ $nr }}</p>{{ end }}
+</section>
+
+<section aria-labelledby="methode-outils">
+  <h2 id="methode-outils">{{ i18n "rapport-outils" }}</h2>
+  <p>{{ i18n "rapport-outils-signal" }}</p>
+  {{- with $per.tools }}
+  <ul>{{ range . }}<li><strong>{{ .name }}</strong>{{ with .role }} — {{ . }}{{ end }}</li>{{ end }}</ul>
+  {{- else }}<p class="rapport-vide">{{ $nr }}</p>{{ end }}
+</section>
