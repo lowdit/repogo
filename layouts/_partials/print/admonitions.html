@@ -1,0 +1,7 @@
+{{- /* Admonitions (module hugo-admonitions, s'il est présent) : compile sass/vendors/_admonitions.scss ; rien sinon (feuille optionnelle). Reçoit la page. */ -}}
+{{- $r := false -}}
+{{- with resources.Get "sass/vendors/_admonitions.scss" -}}
+  {{- $opts := dict "enableSourceMap" (not hugo.IsProduction) "outputStyle" (cond hugo.IsProduction "compressed" "expanded") "targetPath" "css/vendors/admonitions.css" -}}
+  {{- $r = . | toCSS $opts -}}
+{{- end -}}
+{{- return $r -}}

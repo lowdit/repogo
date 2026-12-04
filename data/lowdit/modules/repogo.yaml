@@ -22,3 +22,71 @@ modeles:
 # Feuilles de repogo, assemblées par le kit sur toute page.
 feuilles:
   - { feuille: repogo/lecture, couche: modeles }
+
+# Documents autonomes : pages paginées par Paged.js, sortie `print` (et
+# `abstract` pour le rapport), hors de la coque (docs/CSS.md, « Feuilles de
+# page » et « Documents autonomes »). Aucun gabarit du module ne pose <link>
+# ni <style> (F5) : layouts/_partials/print/main.html appelle
+# lowdit/document-feuilles avec les noms ci-dessous. Ordre = cascade (couche,
+# puis déclaration) ; les feuilles d'organisation et d'écran passent en
+# dernier (couche site). Documents : repogo/courrier (lettre et compte rendu),
+# repogo/compte-rendu (en plus, compte rendu), repogo/gazette, repogo/rapport
+# (rapport imprimé et abrégé), repogo/abrege (en plus, abrégé).
+  # Polices du kit, pour tous les documents.
+  - feuille: fonts
+    document: [repogo/courrier, repogo/gazette, repogo/rapport]
+    quand: { formats: [print, abstract] }
+  # Courrier et compte rendu.
+  - feuille: courrier
+    document: repogo/courrier
+    quand: { formats: [print] }
+  - feuille: record
+    document: repogo/compte-rendu
+    quand: { formats: [print] }
+  # Gazette.
+  - feuille: gazette
+    document: repogo/gazette
+    quand: { formats: [print] }
+  # Rapport (impression) et abrégé (format carré, par-dessus le rapport).
+  - feuille: pagejs
+    document: repogo/rapport
+    quand: { formats: [print, abstract] }
+  - feuille: pagejs-rs
+    document: repogo/abrege
+    quand: { formats: [abstract] }
+  # Admonitions du module hugo-admonitions, s'il est importé.
+  - feuille: vendors/admonitions
+    partial: print/admonitions.html
+    document: [repogo/courrier, repogo/gazette, repogo/rapport]
+    optionnelle: true
+    quand: { formats: [print, abstract] }
+  # Feuilles d'organisation : css/courrier/<org>.css, css/print/<org>.css,
+  # si l'organisation de la page ou du site en a une.
+  - feuille: courrier/org
+    partial: print/feuille-org-courrier.html
+    document: repogo/courrier
+    optionnelle: true
+    couche: site
+    quand: { formats: [print] }
+  - feuille: print/org
+    partial: print/feuille-org.html
+    document: [repogo/gazette, repogo/rapport]
+    optionnelle: true
+    couche: site
+    quand: { formats: [print, abstract] }
+  # Feuilles d'écran (aperçu avant impression) : ignorées par Paged.js.
+  - feuille: courrier-screen
+    document: repogo/courrier
+    pagedjs: false
+    couche: site
+    quand: { formats: [print] }
+  - feuille: gazette-screen
+    document: repogo/gazette
+    pagedjs: false
+    couche: site
+    quand: { formats: [print] }
+  - feuille: pagejs-screen
+    document: repogo/rapport
+    pagedjs: false
+    couche: site
+    quand: { formats: [print, abstract] }

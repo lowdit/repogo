@@ -1,11 +1,12 @@
 {{- $BaseName := (path.BaseName .Permalink) }}
 {{- $content  := .Content -}}
 {{- $isPrint := eq $BaseName "print" }}
+{{- $isAbstract := eq $BaseName "abstract" }}
 {{- $doc := .Params.document | default "" }}
 {{- $isLetter := and $isPrint (or (eq $doc "letter") .Params.courrier (isset .Params "destinataire")) }}
 {{- $isCompteRendu := and $isPrint (not $isLetter) (or (eq $doc "compte_rendu") (eq $doc "cr") (eq $doc "record")) }}
 {{- $isGazette := and $isPrint (not $isLetter) (not $isCompteRendu) (eq $doc "gazette") }}
-{{- $isReport := and $isPrint (not $isLetter) (not $isCompteRendu) (not $isGazette) }}
+{{- $isReport := and (or $isPrint $isAbstract) (not $isLetter) (not $isCompteRendu) (not $isGazette) }}
 {{- $printOrg := or .Params.org site.Params.org }}
 {{- if ne .Type "blank" }}
 <!doctype html>
@@ -27,46 +28,14 @@
   {{- with .Params.authors }}<meta name="DC.Creator" content="{{ delimit . "," }}">{{ end }}
   <meta name="DC.Format" content="text/html">
   <meta name="DC.Language" content="{{ .Lang }}">
-  {{- if or $isLetter $isCompteRendu }}
-  <link rel=stylesheet type=text/css href="{{ (resources.Get "css/courrier.css").RelPermalink }}" media="all">
-  {{- if $isCompteRendu }}
-  <link rel=stylesheet type=text/css href="{{ (resources.Get "css/record.css").RelPermalink }}" media="all">
+  {{- /* Feuilles du document autonome : déclarées dans data/lowdit/modules/repogo.yaml (docs/CSS.md, « Documents autonomes »). */}}
+  {{- $docs := slice "repogo/rapport" }}
+  {{- if $isLetter }}{{ $docs = slice "repogo/courrier" }}
+  {{- else if $isCompteRendu }}{{ $docs = slice "repogo/courrier" "repogo/compte-rendu" }}
+  {{- else if $isGazette }}{{ $docs = slice "repogo/gazette" }}
+  {{- else if eq $BaseName "abstract" }}{{ $docs = slice "repogo/rapport" "repogo/abrege" }}
   {{- end }}
-  {{- with $printOrg }}
-  {{- with resources.Get (printf "css/courrier/%s.css" .) }}
-  <link rel=stylesheet type=text/css href="{{ .RelPermalink }}" media="all">
-  {{- end }}
-  {{- end }}
-  <link rel=stylesheet type=text/css href="{{ (resources.Get "css/courrier-screen.css").RelPermalink }}" media="all" data-pagedjs-ignore>
-  {{- else if $isGazette }}
-  <link rel=stylesheet type=text/css href="{{ (resources.Get "css/gazette.css").RelPermalink }}" media="all">
-  {{- with $printOrg }}
-  {{- with resources.Get (printf "css/print/%s.css" .) }}
-  <link rel=stylesheet type=text/css href="{{ .RelPermalink }}" media="all">
-  {{- end }}
-  {{- end }}
-  <link rel=stylesheet type=text/css href="{{ (resources.Get "css/gazette-screen.css").RelPermalink }}" media="all" data-pagedjs-ignore>
-  {{- else if $isReport }}
-  <link rel=stylesheet type=text/css href="{{ (resources.Get "css/pagejs.css").RelPermalink }}" media="all">
-  {{- if eq $BaseName "abstract" }}
-  <link rel=stylesheet type=text/css href="{{ (resources.Get "css/pagejs-rs.css").RelPermalink }}" media="all">
-  {{- end }}
-  {{- with $printOrg }}
-  {{- with resources.Get (printf "css/print/%s.css" .) }}
-  <link rel=stylesheet type=text/css href="{{ .RelPermalink }}" media="all">
-  {{- end }}
-  {{- end }}
-  <link rel=stylesheet type=text/css href="{{ (resources.Get "css/pagejs-screen.css").RelPermalink }}" media="all" data-pagedjs-ignore>
-  {{- end }}
-  <link rel="preload" href="{{ "assets/css/fonts.css" | relURL }}" as="style">
-  <link rel="stylesheet" href="{{ "assets/css/fonts.css" | relURL }}"/>
-  {{- with resources.Get "sass/vendors/_admonitions.scss" }}
-    {{- $opts := dict "enableSourceMap" (not hugo.IsProduction) "outputStyle" (cond hugo.IsProduction "compressed" "expanded") "targetPath" "css/vendors/admonitions.css" }}
-    {{- with . | toCSS $opts }}
-      {{- if hugo.IsProduction }}{{- with . | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous">{{- end }}
-      {{- else }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{- end }}
-    {{- end }}
-  {{- end }}
+  {{ partial "lowdit/document-feuilles.html" (dict "page" . "document" $docs) }}
   <script>
     /* Aperçu mobile : on garde les pages A4 générées par Paged.js pour
        l'impression, et on prépare une lecture en flux continu pour les
