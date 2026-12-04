@@ -1,0 +1,4 @@
+{{- /* Feuille d'organisation d'un rapport ou d'une gazette : assets/css/print/<org>.css, si elle existe (feuille optionnelle). Reçoit la page. */ -}}
+{{- $r := false -}}
+{{- with or .Params.org site.Params.org }}{{ $r = resources.Get (printf "css/print/%s.css" .) }}{{ end -}}
+{{- return $r -}}

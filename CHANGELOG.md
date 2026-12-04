@@ -23,6 +23,28 @@ reçoivent les sites qui suivent `main`. Politique :
   règles d'écran sous `@media screen`. Où : un site qui lie ces feuilles
   lui-même. Migrer : même chargement.
 
+### Cassé (2026-12-04, palier 1)
+
+- **Les feuilles d'impression se déclarent** (F5) : `layouts/_partials/print/main.html`
+  ne pose plus aucun `<link>` ; il appelle `lowdit/document-feuilles` avec les
+  documents `repogo/courrier`, `repogo/compte-rendu`, `repogo/gazette`,
+  `repogo/rapport`, `repogo/abrege`, déclarés dans
+  `data/lowdit/modules/repogo.yaml` (`quand.formats: [print]`, plus `abstract`
+  pour le rapport). Où : sorties `print` et `abstract`. Migrer : un site qui
+  surcharge `print/main.html` doit appeler ce partial ; ses feuilles
+  `css/print/<org>.css` et `css/courrier/<org>.css` sont lues comme avant.
+  Les liens sont désormais minifiés avec empreinte (`/css/pagejs.min.<hash>.css`),
+  les polices viennent de la feuille `fonts` du kit (au lieu d'un lien vers
+  `/assets/css/fonts.css`), et l'ordre est : polices, feuilles du document,
+  admonitions, puis feuille d'organisation et feuille d'écran.
+
+### Corrigé (2026-12-04, palier 1)
+
+- **Abrégé (`abstract.html`) vide** : le gabarit ne reconnaissait le rapport que
+  pour la sortie `print` ; l'abrégé n'avait ni couverture, ni feuilles. Il
+  rend maintenant la couverture (et le carrousel s'il est demandé) avec
+  `pagejs.css` et `pagejs-rs.css`.
+
 ### Ajouté (2026-12-03, fil 4a)
 
 - **Modèle `rapport`** : rendu d'un rapport d'audit écrit par lowdit-reports
