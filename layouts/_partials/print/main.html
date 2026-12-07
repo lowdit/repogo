@@ -35,7 +35,7 @@
   {{- else if $isGazette }}{{ $docs = slice "repogo/gazette" }}
   {{- else if eq $BaseName "abstract" }}{{ $docs = slice "repogo/rapport" "repogo/abrege" }}
   {{- end }}
-  {{ partial "lowdit/document-feuilles.html" (dict "page" . "document" $docs) }}
+  {{ partial "lowdit/document-feuilles.html" (dict "page" . "document" $docs "marque" true) }}
   <script>
     /* Aperçu mobile : on garde les pages A4 générées par Paged.js pour
        l'impression, et on prépare une lecture en flux continu pour les

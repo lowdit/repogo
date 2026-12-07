@@ -4,7 +4,6 @@
    @media screen, règles d'impression du navigateur sous @media print. */
 
 @media screen {
-@media screen {
   body.gazette {
     margin: 0;
     padding: 10mm 12mm 30mm;
@@ -31,7 +30,6 @@
     max-width: 48rem;
     margin: 0 auto;
   }
-}
 
 
 .repogo-mobile {

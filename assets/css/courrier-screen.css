@@ -4,7 +4,6 @@
    @media screen, règles d'impression du navigateur sous @media print. */
 
 @media screen {
-@media screen {
   body.courrier {
     background: var(--lowdit-color-line);
   }
@@ -21,7 +20,6 @@
     background: var(--lowdit-color-surface);
     box-shadow: 0 0 0 1px var(--lowdit-color-line), 0 5px 22px rgba(0, 0, 0, 0.12);
   }
-}
 
 
 /* Lecture linéaire mobile (courrier / compte rendu) */
