@@ -22,6 +22,9 @@ modeles:
 # Feuilles de repogo, assemblées par le kit sur toute page.
 feuilles:
   - { feuille: repogo/lecture, couche: modeles }
+  # `.doc-nav` (sommaire de section de _default/single.html) : feuille du kit, déclarée
+  # ici depuis R2 (D21) ; `.doc-body` est dans la feuille doc-body du kit.
+  - { feuille: product-doc, couche: modeles }
 
 # Documents autonomes : pages paginées par Paged.js, sortie `print` (et
 # `abstract` pour le rapport), hors de la coque (docs/CSS.md, « Feuilles de

@@ -23,6 +23,7 @@ Rôle : couche 5 : module de rapports et publications ; module de référence pr
 
 ## Écarts connus
 
+- 2026-12-08 (non commité) : `data/lowdit/modules/repogo.yaml` déclare `product-doc` (`.doc-nav` de `_default/single.html`), depuis R2 (D21). Banc kit avant/après : 0 écart.
 - K7 : pas de `contract/api.json`, donc pas de `check-public-api` pour ce module.
 
 ## Prochaine étape (cap)
