@@ -208,7 +208,7 @@ body:has(.repogo-article) {
 
 .pub-catalog__name {
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: var(--lowdit-type-sm-3);
   color: var(--lowdit-color-text);
 }
 
