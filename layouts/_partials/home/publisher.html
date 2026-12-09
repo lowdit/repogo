@@ -47,7 +47,7 @@
           {{- $motif := upper (substr (.File.ContentBaseName | default "DOC") 0 8) -}}
           {{- $art := partial "catalog/visual-art.html" (dict "key" $key "index" 0 "accent" (.Params.accent | default "#2F6BFF")) -}}
           <div class="pub-reader__cover" aria-hidden="true">
-            {{ partial "catalog/card-visual.html" (dict "art" $art "motif" $motif "label" "PDF" "thumbnail" .Params.thumbnail) }}
+            {{ partial "catalog/card-visual.html" (dict "art" $art "motif" $motif "label" "PDF" "thumbnail" .Params.thumbnail "forme" "lowdit") }}
           </div>
         </article>
       {{- else -}}
@@ -132,4 +132,3 @@
     </section>
   </div>
 </div>
-{{ partial "catalog/styles.html" . }}

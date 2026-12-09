@@ -14,14 +14,19 @@ modeles:
   publisher:
     accueil: home/publisher.html
     feuille: views/publisher
+    galerie: lowdit            # liste de rubrique : carte unique du kit avec visuel (R5a K1d)
   # Rapport d'audit écrit par lowdit-reports (site de données seules) :
   # docs/MODELE-RAPPORT.md. Pages en type `rapport` (cascade de l'accueil).
   rapport:
     accueil: home/rapport.html
     feuille: views/rapport
+    galerie: lowdit
 # Feuilles de repogo, assemblées par le kit sur toute page.
 feuilles:
   - { feuille: repogo/lecture, couche: modeles }
+  # Motifs de visuel du kit : couverture de l'accueil et galerie de rubrique (toute page : la rubrique
+  # n'a pas de nom fixe ; ~4 Ko, budget repogo 72 Ko).
+  - { feuille: components/card-visual, couche: elements }
   # `.doc-nav` (sommaire de section de _default/single.html) : feuille du kit, déclarée
   # ici depuis R2 (D21) ; `.doc-body` est dans la feuille doc-body du kit.
   - { feuille: product-doc, couche: modeles }

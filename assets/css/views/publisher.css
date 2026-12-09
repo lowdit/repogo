@@ -259,7 +259,7 @@ body:has(.repogo-article) {
     width: min(10rem, 32%);
   }
 
-  .pub-reader__cover .catalog-card__visual {
+  .pub-reader__cover [data-visual] {
     aspect-ratio: 2 / 3;
     border-radius: var(--lowdit-radius-sm);
     box-shadow: var(--lowdit-shadow-md);
@@ -447,7 +447,7 @@ body:has(.repogo-article) {
 }
 
 /* css-doodle décoratif (galerie / couverture) — voir docs/CSS-VUES-ET-GALERIE.md */
-.catalog-card__visual .lowdit-doodle,
+[data-visual] .lowdit-doodle,
 .lowdit-doodle {
   display: block;
   width: 100%;
@@ -457,7 +457,7 @@ body:has(.repogo-article) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .catalog-card__visual .lowdit-doodle,
+  [data-visual] .lowdit-doodle,
   css-doodle.lowdit-doodle,
   .lowdit-doodle {
     display: none;
