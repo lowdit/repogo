@@ -2,7 +2,7 @@
    repogo (docs/MODELE-RAPPORT.md). Feuille du modèle (couche `modeles`) :
    rôles et jetons du kit seulement, aucune valeur de marque. */
 
-.lowdit--model-rapport .lowdit-main,
+.model-rapport .lowdit-main,
 .rapport-pied {
   max-width: var(--lowdit-content-wide);
 }
