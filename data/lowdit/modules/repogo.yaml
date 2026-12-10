@@ -12,12 +12,14 @@ masque:
     ouverture, corps et marge
 modeles:
   publisher:
+    libelle: Publication
     accueil: home/publisher.html
     feuille: views/publisher
     galerie: lowdit            # liste de rubrique : carte unique du kit avec visuel (R5a K1d)
   # Rapport d'audit écrit par lowdit-reports (site de données seules) :
   # docs/MODELE-RAPPORT.md. Pages en type `rapport` (cascade de l'accueil).
   rapport:
+    libelle: Rapport
     accueil: home/rapport.html
     feuille: views/rapport
     galerie: lowdit
