@@ -1,0 +1,17 @@
+# Seconde marque du parcours de démonstration : ce qui change par rapport à Lowdit (docs/MARQUE.md).
+# Donnée seule, aucun CSS. Branchée par hugo.terre.toml.
+schema: lowdit-marque/1
+nom: Terre
+palette:
+  terre: "#6B3E26"
+  terre-800: "#4A2B1A"
+  terre-900: "#331d12"
+  sable: "#F3E9D8"
+roles:
+  background: sable
+  action: terre-800
+  action-hover: terre-900
+  action-foreground: white
+  accent: terre
+  focus: terre
+  link-hover: terre

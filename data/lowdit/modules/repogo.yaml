@@ -100,3 +100,38 @@ feuilles:
     pagedjs: false
     couche: site
     quand: { formats: [print, abstract] }
+# Parcours de démonstration du modèle `rapport` (contrat : lowdit-kit/docs/PARCOURS-DEMONSTRATION.md,
+# R4.1). Site : exampleSite-rapport/ ; seconde marque : hugo.terre.toml. Contrôle :
+# node lowdit-kit/scripts/check-demonstration.mjs data/lowdit/modules/repogo.yaml <build lowdit> <build terre>
+demonstration:
+  modele: rapport
+  intention: Lire un audit d'accessibilité et retrouver, pour un constat, la page, la preuve et la correction.
+  marques: [lowdit, terre]
+  composants: []                 # le modèle n'emploie aucun composant pilote ; contrôle des classes à écrire
+  etats: [long]
+  pages:
+    - role: accueil
+      chemin: /
+      largeur: default
+      regions: [en-tete, pied]
+      titres: ["h2 Sommaire du rapport", "h1 Audit d'accessibilité — Portail des démarches"]
+    - role: liste
+      chemin: /constats/
+      largeur: default
+      regions: [en-tete, ouverture, liste, pied]
+      titres: ["h2 Sommaire du rapport", "h1 Constats confirmés"]
+    - role: lecture
+      chemin: /constats/c-007/
+      largeur: default
+      regions: [en-tete, corps, pied]
+      titres: ["h2 Sommaire du rapport", "h1 Constat C-007 · critère 3.2", "h2 Constat", "h2 Preuve", "h2 Correction"]
+    - role: page-simple
+      chemin: /annexes/methode/
+      largeur: default
+      regions: [en-tete, ouverture, corps, pied]
+      titres: ["h2 Sommaire du rapport", "h1 Méthode", "h2 Référentiel et outils", "h2 Ce qui a été testé", "h2 Limites", "h2 Pages de l'échantillon", "h2 Environnement de test", "h2 Outils"]
+    - role: etat-limite
+      chemin: /404.html
+      largeur: default
+      regions: [en-tete, pied]
+      titres: ["h1 Page introuvable"]

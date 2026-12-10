@@ -1,0 +1,13 @@
+# Seconde marque (parcours de démonstration, R4.1) : même site, marque « Terre ».
+#   hugo --config hugo.toml,hugo.terre.toml
+# La donnée `marques/terre.yaml` remplace `data/marque.yaml`, que ce site n'écrit pas.
+[module]
+  [[module.mounts]]
+    source = "content"
+    target = "content"
+  [[module.mounts]]
+    source = "data"
+    target = "data"
+  [[module.mounts]]
+    source = "marques/terre.yaml"
+    target = "data/marque.yaml"
