@@ -5,7 +5,7 @@ locale = "fr"
 # Un rapport n'a ni étiquettes ni flux.
 disableKinds = ["taxonomy", "term", "rss"]
 title = "Audit d'accessibilité — Portail des démarches (exemple)"
-theme = ["github.com/lowdit/repogo", "github.com/lowdit/lowdit-kit"]
+theme = ["github.com/lowdit/repogo"]  # un seul thème : repogo importe le kit (config.toml) ; F7
 
 [params.lowdit]
   model = "rapport"
