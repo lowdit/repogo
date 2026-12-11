@@ -94,7 +94,9 @@ demonstration:
   modele: rapport
   intention: Lire un audit d'accessibilité et retrouver, pour un constat, la page, la preuve et la correction.
   marques: [lowdit, terre]
-  composants: []                 # le modèle n'emploie aucun composant pilote ; contrôle des classes à écrire
+  # Classes lowdit-* servies par le kit et posées par les gabarits du modèle, hors coque (contrôle : check-demonstration) :
+  # bouton de l'accueil (components/buttons.css) et sur-titre (lowdit-shell.css).
+  composants: [lowdit-btn, lowdit-btn--primary, lowdit-hero__eyebrow]
   etats: [long]
   pages:
     - role: accueil
