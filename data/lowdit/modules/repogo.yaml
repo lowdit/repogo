@@ -99,26 +99,26 @@ demonstration:
   pages:
     - role: accueil
       chemin: /
-      largeur: default
+      largeur: standard
       regions: [en-tete, pied]
       titres: ["h2 Sommaire du rapport", "h1 Audit d'accessibilité — Portail des démarches"]
     - role: liste
       chemin: /constats/
-      largeur: default
+      largeur: standard
       regions: [en-tete, ouverture, liste, pied]
       titres: ["h2 Sommaire du rapport", "h1 Constats confirmés"]
     - role: lecture
       chemin: /constats/c-007/
-      largeur: default
+      largeur: standard
       regions: [en-tete, corps, pied]
       titres: ["h2 Sommaire du rapport", "h1 Constat C-007 · critère 3.2", "h2 Constat", "h2 Preuve", "h2 Correction"]
     - role: page-simple
       chemin: /annexes/methode/
-      largeur: default
+      largeur: standard
       regions: [en-tete, ouverture, corps, pied]
       titres: ["h2 Sommaire du rapport", "h1 Méthode", "h2 Référentiel et outils", "h2 Ce qui a été testé", "h2 Limites", "h2 Pages de l'échantillon", "h2 Environnement de test", "h2 Outils"]
     - role: etat-limite
       chemin: /404.html
-      largeur: default
+      largeur: standard
       regions: [en-tete, pied]
       titres: ["h1 Page introuvable"]

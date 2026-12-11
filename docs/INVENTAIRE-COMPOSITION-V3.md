@@ -8,7 +8,7 @@
 | Fichier | Rôle | Compositions cible | Classes métier conservées |
 | --- | --- | --- | --- |
 | `_default/single.html` | Rapport / chapitre écran | `.with-sidebar`, `.doc-body`, `.doc-nav` | `repogo-article`, `repogo-toc`, `repogo-article__body` |
-| `_partials/home/publisher.html` | Accueil publisher | `.wrapper[data-width=full]`, `.with-sidebar`, `.cluster`, `.stack`, `.doc-body` | `pub-workspace`, `pub-catalog`, `pub-reader`, `pub-pinned`, … |
+| `_partials/home/publisher.html` | Accueil publisher | `.wrapper[data-width=large]`, `.with-sidebar`, `.cluster`, `.stack`, `.doc-body` | `pub-workspace`, `pub-catalog`, `pub-reader`, `pub-pinned`, … |
 | `_partials/print/*` | Print gazette, courrier, CR | — (hors vague 3 écran) | `gazette-*`, `courrier-*`, `record-*` |
 | Coque / listes / baseof | Hérités **minigo** | via thème | — |
 

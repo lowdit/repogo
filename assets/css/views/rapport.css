@@ -4,7 +4,7 @@
 
 .model-rapport .lowdit-main,
 .rapport-pied {
-  max-width: var(--lowdit-content-wide);
+  max-width: var(--lowdit-width-large);
 }
 
 /* ——— Sommaire du rapport ——— */
