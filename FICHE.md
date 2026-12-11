@@ -29,4 +29,4 @@ Après les deux constructions, depuis `.refonte/lowdit-kit` :
 ## Où reprendre
 - État : `lowtech-dev-method/plans/ETAT.yaml`, étapes R4 (`classes-hors-composants`, `module-seul`) et KitV1.
 - À lire d'abord : `data/lowdit/modules/repogo.yaml`, `docs/MODELE-RAPPORT.md`, `docs/PRINT.md`.
-- Dettes : `exampleSite/` cassé ; `docs/` décrit encore d'autres modèles que `rapport` (non vérifié) ; un lien `repogo` suivi par git pointe vers l'ancien dépôt.
+- Dettes : `exampleSite/` cassé ; `docs/` décrit encore d'autres modèles que `rapport` (non vérifié) ; un lien `repogo` suivi par git pointe vers l'ancien dépôt (le README ne s'en sert plus).
