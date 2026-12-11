@@ -7,6 +7,7 @@ reçoivent les sites qui suivent `main`. Politique :
 
 ## Non publié
 
+- **`FICHE.md` au gabarit du plan de recentrage** (une page, cinq rubriques : à quoi ça sert, lancer, vérifier, ne pas faire, où reprendre). Retiré : l'ancien en-tête YAML, le diagramme `images/fiche-repogo.svg` et sa source `diagrams/fiche-repogo.json` ; aucun gabarit ni contrôle ne les lisait. **Migrer** : rien.
 - **R5a K1d : galerie de rubrique et couverture sur la carte unique du kit.** `modeles.publisher.galerie` et `modeles.rapport.galerie: lowdit` (`data/lowdit/modules/repogo.yaml`) : la liste de rubrique rend `lowdit-card` avec visuel ; la couverture de l'accueil est un `[data-visual]` autonome (`publisher.css`, `home/publisher.html` sans `catalog/styles`) ; feuille `components/card-visual` déclarée. Visible : titre de carte plus grand, sans puces, survol −1 px. **Migrer** : rien.
 
 ### Cassé (2026-12-03, fil 4a)

@@ -1,68 +1,32 @@
----
-fiche: 1
-nom: Repogo
-une_phrase: "Une même page Hugo, à lire à l'écran et à imprimer en document paginé."
-type: "Module Hugo print"
-etat: "exampleSite prêt"
-repose_sur: []
-demo: "https://lowdit.github.io/repogo/"
-fonctionnalites:
-  - titre: "Ajouter un print à une page"
-    dit: "Chaque page garde son adresse en ligne et gagne une version imprimable, à la même adresse, en un clic."
-  - titre: "Choisir le modèle du document"
-    dit: "Rapport, magazine ou courrier : la mise en page change, le contenu reste."
-  - titre: "Écrire une fois"
-    dit: "Le texte lu à l'écran est celui du document imprimé : pas de copie bureautique à maintenir à part."
-  - titre: "Se poser sur n'importe quel site"
-    dit: "Repogo s'ajoute à un site Hugo existant, quel qu'il soit ; il ne remplace ni ses pages ni sa navigation."
-ne_fait_pas:
-  - "Ne crée pas le contenu : il le met en page."
-  - "N'est pas un site à part : la version imprimable vit à côté des autres."
-  - "Ne garantit pas à lui seul l'accessibilité du PDF ou du papier : le statut du document se vérifie à part."
-diagramme: "images/fiche-repogo.svg"
----
-
-# Repogo
+# repogo
+Le module Hugo qui met en page un rapport d'audit : lecture à l'écran, version imprimable paginée et résumé · Couche : 5 (module) · Statut : périmètre v1 (branche `v1`) · Dépend de : lowdit-kit
 
 ## À quoi ça sert
+Un site Hugo contient des pages ; repogo y ajoute le modèle `rapport` (les constats, la page de preuve et de correction, les annexes).
+Chaque page sort en HTML, en `print` (document paginé pour **Paged.js**, la bibliothèque qui découpe en pages imprimables) et en `abstract` (résumé en format carré).
+Il importe le kit (`config.toml`) : coque, CSS et marque viennent de là. Ses feuilles sont déclarées dans `data/lowdit/modules/repogo.yaml`.
+La v1 ne garde que le modèle `rapport` ; `publisher` reste sous l'étiquette `avant-refonte`.
+Ne fait pas : le contenu (lowdit-reports l'écrit), ni les peaux d'organisation (elles vivent dans le dépôt du site).
 
-Un site Hugo existe déjà et se lit à l'écran. Repogo ajoute, **page par page**, une
-version imprimable : le même contenu, mis en page comme un document papier. On l'utilise
-quand une page doit aussi devenir **un rapport à archiver, un compte rendu à remettre,
-une brochure ou un courrier** — sans recréer une version bureautique à la main, et sans
-changer le site.
+## Lancer
+Depuis `.refonte/repogo/exampleSite-rapport` (rapport factice de démonstration) :
+- `HUGO_MODULE_WORKSPACE=../../hugo.work hugo --noBuildLock -d /tmp/rb1` : marque Lowdit (lancé, sortie 0).
+- `HUGO_MODULE_WORKSPACE=../../hugo.work hugo --noBuildLock --config hugo.toml,hugo.terre.toml -d /tmp/rb2` : marque Terre (lancé, sortie 0).
+- Export PDF par Paged.js : non vérifié.
 
-## Les fonctionnalités, en clair
+## Vérifier
+Après les deux constructions, depuis `.refonte/lowdit-kit` :
+- `node scripts/check-demonstration.mjs ../repogo/data/lowdit/modules/repogo.yaml /tmp/rb1 /tmp/rb2` écrit « parcours « rapport » : fiche valide, 5 pages × 2 marques conformes ».
+- `node scripts/check-coque.mjs /tmp/rb1` écrit « 0 manque(s) » (13 pages avec coque).
 
-- **Ajouter un print à une page** — chaque page garde son adresse en ligne et gagne
-  une version imprimable, à la même adresse, en un clic.
-- **Choisir le modèle du document** — rapport, magazine, courrier : la mise en page
-  change, le contenu reste.
-- **Écrire une fois** — le texte lu à l'écran est celui du document imprimé ; pas de
-  copie à maintenir à part.
-- **Se poser sur n'importe quel site** — Repogo s'ajoute à un site Hugo existant,
-  quel qu'il soit ; il ne remplace ni ses pages ni sa navigation. Le kit Lowdit
-  (polices, couleurs, contrastes) est un **plus** quand il est là, pas une condition.
+## Ne pas faire
+- Ne pas poser de `<link>` ni de `<style>` dans un gabarit : les feuilles se déclarent dans `repogo.yaml` (règle F5).
+- Ne pas recopier un fichier du kit ici : corriger le kit.
+- Ne pas mettre de contenu ni de peau d'organisation dans ce dépôt : ils vont dans le dépôt du site.
+- Ne pas construire `exampleSite/` : il échoue (shortcode `mermaid` retiré du kit v1).
+- Ne pas rendre le modèle `publisher` sans décision humaine.
 
-## Ce que ce n'est pas
-
-- Repogo **ne crée pas** le contenu : il le met en page.
-- Ce n'est **pas un site à part** : la version imprimable vit à côté des autres pages.
-- Il **ne garantit pas à lui seul** l'accessibilité du document : structure et ordre
-  de lecture se vérifient à part.
-
-## Le diagramme
-
-![Repogo : une page Hugo vers l'écran et vers une version imprimable](images/fiche-repogo.svg)
-
-*Une page de site Hugo ; Repogo en produit la lecture à l'écran et la version print.
-Source : [`diagrams/fiche-repogo.json`](diagrams/fiche-repogo.json).*
-
-## Ce qu'on peut en dire
-
-- « On a un site ; on veut aussi des documents à imprimer. Repogo ajoute cette
-  version page par page, sans refaire le site. »
-- « Le contenu et la mise en page sont séparés : une même page peut devenir un
-  rapport ou un magazine. »
-- « Le texte n'existe qu'une fois : la page lue et le document imprimé sont le même. »
-- « Si le kit Lowdit est déjà là, la charte et les contrastes sont réglés d'office. »
+## Où reprendre
+- État : `lowtech-dev-method/plans/ETAT.yaml`, étapes R4 (`classes-hors-composants`, `module-seul`) et KitV1.
+- À lire d'abord : `data/lowdit/modules/repogo.yaml`, `docs/MODELE-RAPPORT.md`, `docs/PRINT.md`.
+- Dettes : `exampleSite/` cassé ; `docs/` décrit encore d'autres modèles que `rapport` (non vérifié) ; un lien `repogo` suivi par git pointe vers l'ancien dépôt.
