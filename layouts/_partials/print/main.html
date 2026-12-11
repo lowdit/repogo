@@ -28,7 +28,7 @@
   {{- with .Params.authors }}<meta name="DC.Creator" content="{{ delimit . "," }}">{{ end }}
   <meta name="DC.Format" content="text/html">
   <meta name="DC.Language" content="{{ .Lang }}">
-  {{- /* Feuilles du document autonome : déclarées dans data/lowdit/modules/repogo.yaml (docs/CSS.md, « Documents autonomes »). */}}
+  {{- /* Feuilles du document autonome : déclarées dans data/lowdit/modules/repogo.yaml (regles.yaml, css.feuille-declaree). */}}
   {{- $docs := slice "repogo/rapport" }}
   {{- if $isLetter }}{{ $docs = slice "repogo/courrier" }}
   {{- else if $isCompteRendu }}{{ $docs = slice "repogo/courrier" "repogo/compte-rendu" }}

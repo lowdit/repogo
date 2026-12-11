@@ -72,7 +72,7 @@ Références prod : [`lowtus/docs/MISE-EN-PROD.md`](../../lowtus/docs/MISE-EN-PR
 **Nouveau site gazette (sans constructeur v1)** :
 
 1. Partir de [`lowtech-dev-method/templates/site-packs/comptes-rendus/`](../../lowtech-dev-method/templates/site-packs/comptes-rendus/) ou cloner la structure `lowtus/content/gazette-*`.
-2. `sync-brand.sh` sur **Minigo** et **Repogo** ([`lowdit-kit/docs/CSS.md`](../../lowdit-kit/docs/CSS.md)).
+2. `sync-brand.sh` sur **Minigo** et **Repogo**.
 3. Renseigner `siteType = "gazette"` et sections selon `gazette.v1.yaml`.
 
 ## Équivalent `lowdit site init`

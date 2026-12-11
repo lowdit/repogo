@@ -1,5 +1,4 @@
-# Inscription du module dans le kit (lowdit-kit/docs/CSS.md, « Inscription
-# d'un module » ; lu par lowdit/modules). Un site surcharge un réglage par
+# Inscription du module dans le kit (regles.yaml, hugo.inscription-module ; lu par lowdit/modules). Un site surcharge un réglage par
 # [params.lowdit.models.<modèle>] (sheet, home…), sans recopier ce fichier.
 nom: repogo
 # Régions posées par _default/single : en-tête de rapport, contenu, marge.
@@ -23,8 +22,7 @@ modeles:
 feuilles:
 
 # Documents autonomes : pages paginées par Paged.js, sortie `print` (et
-# `abstract` pour le rapport), hors de la coque (docs/CSS.md, « Feuilles de
-# page » et « Documents autonomes »). Aucun gabarit du module ne pose <link>
+# `abstract` pour le rapport), hors de la coque (regles.yaml, css.feuille-declaree). Aucun gabarit du module ne pose <link>
 # ni <style> (F5) : layouts/_partials/print/main.html appelle
 # lowdit/document-feuilles avec les noms ci-dessous. Ordre = cascade (couche,
 # puis déclaration) ; les feuilles d'organisation et d'écran passent en

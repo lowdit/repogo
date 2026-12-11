@@ -5,7 +5,7 @@ layout: product
 weight: 1
 ---
 
-**Repogo** est le moteur d’édition Lowdit ; avec Minigo et la vue **publisher**, le site adopte une posture de **catalogue éditorial** (parution mise en avant, grille de publications). Voir `lowdit-kit/docs/MODELES.md`.
+**Repogo** est le moteur d’édition Lowdit ; avec Minigo et la vue **publisher**, le site adopte une posture de **catalogue éditorial** (parution mise en avant, grille de publications). Voir la règle `hugo.modele-un-mot` de `lowdit-kit/data/lowdit/regles.yaml`.
 
 ## Directement depuis GitHub (fork)
 

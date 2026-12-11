@@ -29,4 +29,4 @@ Références arbitrées : [`REFERENCES-DESIGN-SKILLS-ET-SITES.md`](REFERENCES-DE
 
 ---
 
-ADN commun et choix d'un modèle : `lowdit-kit/docs/MODELES.md`.
+ADN commun et choix d'un modèle : règle `hugo.modele-un-mot` de `lowdit-kit/data/lowdit/regles.yaml`.
