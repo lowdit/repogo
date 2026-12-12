@@ -88,12 +88,12 @@ feuilles:
     couche: site
     quand: { formats: [print, abstract] }
 # Parcours de démonstration du modèle `rapport` (contrat : lowdit-kit/docs/PARCOURS-DEMONSTRATION.md,
-# R4.1). Site : exampleSite-rapport/ ; seconde marque : hugo.terre.toml. Contrôle :
-# node lowdit-kit/scripts/check-demonstration.mjs data/lowdit/modules/repogo.yaml <build lowdit> <build terre>
+# R4.1). Site : exampleSite-rapport/ ; une seule marque (Lowdit), décliner des marques est un chemin annexe. Contrôle :
+# node lowdit-kit/scripts/check-demonstration.mjs data/lowdit/modules/repogo.yaml <build lowdit>
 demonstration:
   modele: rapport
   intention: Lire un audit d'accessibilité et retrouver, pour un constat, la page, la preuve et la correction.
-  marques: [lowdit, terre]
+  marques: [lowdit]
   # Classes lowdit-* servies par le kit et posées par les gabarits du modèle, hors coque (contrôle : check-demonstration) :
   # bouton de l'accueil (components/buttons.css) et sur-titre (lowdit-shell.css).
   composants: [lowdit-btn, lowdit-btn--primary, lowdit-hero__eyebrow]

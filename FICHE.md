@@ -10,13 +10,12 @@ Ne fait pas : le contenu (lowdit-reports l'écrit), ni les peaux d'organisation 
 
 ## Lancer
 Depuis `.refonte/repogo/exampleSite-rapport` (rapport factice de démonstration) :
-- `HUGO_MODULE_WORKSPACE=../../hugo.work hugo --noBuildLock -d /tmp/rb1` : marque Lowdit (lancé, sortie 0).
-- `HUGO_MODULE_WORKSPACE=../../hugo.work hugo --noBuildLock --config hugo.toml,hugo.terre.toml -d /tmp/rb2` : marque Terre (lancé, sortie 0).
+- `HUGO_MODULE_WORKSPACE=../../hugo.work hugo --noBuildLock -d /tmp/rb1` : marque Lowdit (seule marque du parcours) (lancé, sortie 0).
 - Export PDF par Paged.js : non vérifié.
 
 ## Vérifier
-Après les deux constructions, depuis `.refonte/lowdit-kit` :
-- `node scripts/check-demonstration.mjs ../repogo/data/lowdit/modules/repogo.yaml /tmp/rb1 /tmp/rb2` écrit « parcours « rapport » : fiche valide, 5 pages × 2 marques conformes ».
+Après la construction, depuis `.refonte/lowdit-kit` :
+- `node scripts/check-demonstration.mjs ../repogo/data/lowdit/modules/repogo.yaml /tmp/rb1` écrit « parcours « rapport » : fiche valide, 5 pages × 1 marque conformes ».
 - `node scripts/check-coque.mjs /tmp/rb1` écrit « 0 manque(s) » (13 pages avec coque).
 
 ## Ne pas faire
