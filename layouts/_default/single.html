@@ -25,7 +25,6 @@
     {{ end }}
     {{- partial "lowdit/region.html" (dict "name" "ouverture" "page" .) }}
   </header>
-  {{ partial "exports/links.html" . }}
   <div class="doc-body">
     {{ .Content }}
     {{- partial "lowdit/region.html" (dict "name" "corps" "page" .) }}
