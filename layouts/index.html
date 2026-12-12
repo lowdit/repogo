@@ -1,5 +1,5 @@
 {{- /* Accueil : celui du modèle du site (modeles.<nom>.accueil, data/lowdit/
-       modules/repogo.yaml ; lowdit/model), sinon l'écran éditorial. */ -}}
+       modules/repogo.yaml ; lowdit/model), sinon celui du rapport (seul modèle de la v1). */ -}}
 {{ define "main" }}
-{{ partial ((partial "lowdit/model.html" .).accueil | default "home/publisher.html") . }}
+{{ partial ((partial "lowdit/model.html" .).accueil | default "home/rapport.html") . }}
 {{ end }}

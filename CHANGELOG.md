@@ -7,6 +7,7 @@ reçoivent les sites qui suivent `main`. Politique :
 
 ## Non publié
 
+- **Retiré : modèle `publisher` · `layouts/_partials/home/publisher.html`, `[params.lowdit.models.publisher]` de `config.toml` ; `layouts/index.html` retombe sur `home/rapport.html` · migrer : aucun consommateur dans le périmètre v1.** Le modèle `publisher` n'est pas emporté en v1 (liste d'emport du 2026-12-10) ; il reste sous l'étiquette `avant-refonte`. Build du rapport inchangé (mêmes fichiers, `diff -r` vide). `exampleSite/` (modèle `publisher`) reste : `.github/hugo-site-dir` le désigne, décision humaine.
 - **Retiré : Terre de démonstration · `exampleSite-rapport/marques/terre.yaml`, `exampleSite-rapport/hugo.terre.toml` · migrer : aucun consommateur ; reprendre via PORTEFEUILLE.** Le parcours `rapport` passe de 2 marques à une (`demonstration.marques: [lowdit]`) : décliner des marques est un chemin annexe (décision du 2026-12-12).
 - **Échelle fermée du kit (R3t2).** Les feuilles lisent les pas restants : `--lowdit-type-sm-1|2|3` → `--lowdit-type-sm` (`courrier-screen.css`, `gazette-screen.css`, `pagejs-screen.css`), `--lowdit-font-size-sm|lead` → `--lowdit-type-sm|md` (`views/rapport.css`). **Migrer :** rien.
 - **Largeurs du kit renommées.** `rapport.css` lit `--lowdit-width-large` ; `home/publisher.html` passe `data-width="full"` à `large` ; `largeur: default` devient `standard` dans `repogo.yaml`. **Migrer :** rien.

@@ -28,11 +28,7 @@
   permalinkable = true
   isHTML = true
 
-# Modèle servi par repogo (accueil éditorial, feuille du lecteur/catalogue) :
-# data/lowdit/modules/repogo.yaml. Réglages du catalogue :
-[params.lowdit.models.publisher]
-  gallerySort = "date"       # catalogue : parutions récentes d'abord
-  gallerySummary = false
+# Modèle servi par repogo (le rapport, seul de la v1) : data/lowdit/modules/repogo.yaml.
 
 # Pied du rapport (modèle `rapport`) : inscrit dans la région « pied » du kit ;
 # le partial ne rend rien pour un autre modèle.
