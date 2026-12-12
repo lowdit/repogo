@@ -9,12 +9,12 @@ La v1 ne garde que le modèle `rapport` ; `publisher` reste sous l'étiquette `a
 Ne fait pas : le contenu (lowdit-reports l'écrit), ni les peaux d'organisation (elles vivent dans le dépôt du site).
 
 ## Lancer
-Depuis `.refonte/repogo/exampleSite-rapport` (rapport factice de démonstration) :
-- `HUGO_MODULE_WORKSPACE=../../hugo.work hugo --noBuildLock -d /tmp/rb1` : marque Lowdit (seule marque du parcours) (lancé, sortie 0).
+Depuis `repogo/exampleSite-rapport` (rapport factice de démonstration) :
+- `HUGO_MODULE_WORKSPACE=../../bin/hugo.work hugo --noBuildLock -d /tmp/rb1` : marque Lowdit (seule marque du parcours) (lancé, sortie 0).
 - Export PDF par Paged.js : non vérifié.
 
 ## Vérifier
-Après la construction, depuis `.refonte/lowdit-kit` :
+Après la construction, depuis `lowdit-kit` :
 - `node scripts/check-demonstration.mjs ../repogo/data/lowdit/modules/repogo.yaml /tmp/rb1` écrit « parcours « rapport » : fiche valide, 5 pages × 1 marque conformes ».
 - `node scripts/check-coque.mjs /tmp/rb1` écrit « 0 manque(s) » (13 pages avec coque).
 
