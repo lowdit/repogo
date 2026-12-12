@@ -92,7 +92,7 @@
     color: var(--paper);
     font: inherit;
     font-family: var(--sans);
-    font-size: var(--lowdit-type-sm-1);
+    font-size: var(--lowdit-type-sm);
     font-weight: 700;
     cursor: pointer;
   }

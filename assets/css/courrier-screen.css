@@ -61,12 +61,12 @@
 
   .repogo-mobile__bar p {
     margin: 0;
-    font-size: var(--lowdit-type-sm-1);
+    font-size: var(--lowdit-type-sm);
   }
 
   .repogo-mobile__bar button {
     font: inherit;
-    font-size: var(--lowdit-type-sm-1);
+    font-size: var(--lowdit-type-sm);
     padding: 0.45rem 0.8rem;
     border: 1px solid currentColor;
     background: transparent;
