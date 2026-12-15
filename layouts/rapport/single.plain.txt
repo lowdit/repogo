@@ -1,0 +1,2 @@
+Version web : {{ with .OutputFormats.Get "html" }}{{ .Permalink }}{{ end }}
+{{ partial "plain/texte.html" . }}

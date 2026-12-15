@@ -128,6 +128,7 @@ aucun texte de signal, de rejet ou de suggestion n'est lu.
 | Pied (avertissement, source) | région `pied` du kit (`[params.lowdit.hooks.footer]` dans `config.toml`) |
 | Feuille du modèle | `assets/css/views/rapport.css` (couche `modeles`, rôles et jetons seulement) |
 | Libellés | `i18n/fr.yaml`, `i18n/en.yaml` (`rapport-*`) |
+| Sortie texte brut | format de sortie `plain` (décision humaine 2026-12-15) : `_partials/plain/texte.html` + contrôle `scripts/check-plain.mjs` ; le **site choisit** (`[outputs] page = ["HTML", "plain"]` dans son `hugo.toml` ; le `[outputs]` du module ne se fusionne pas, et print/abstract restent à l'initiative du site) |
 
 Accessibilité : sommaire en `nav` avec `aria-current`, titres hiérarchisés,
 tableaux avec légende et en-têtes, région défilante focusable sur écran

@@ -7,5 +7,11 @@ disableKinds = ["taxonomy", "term", "rss"]
 title = "Audit d'accessibilité — Portail des démarches (exemple)"
 theme = ["github.com/lowdit/repogo"]  # un seul thème : repogo importe le kit (config.toml) ; F7
 
+[outputs]
+  # Le site choisit ses formats. print et abstract restent à l'initiative du site
+  # (le [outputs] du module ne se fusionne pas ; ils n'étaient pas activés avant) :
+  # on n'active ici que le nouveau format plain, pour ne pas changer le build existant.
+  page = ["HTML", "plain"]
+
 [params.lowdit]
   model = "rapport"

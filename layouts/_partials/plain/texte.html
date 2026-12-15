@@ -1,0 +1,47 @@
+{{- /* Sortie texte brut d'une page (format `plain`, repogo/config.toml) :
+       le même contenu que la page HTML, sans moteur de rendu ni CSS.
+       Réutilise les partials de la page (une seule source de vérité) et
+       transforme le HTML en texte : une cellule de tableau par « | », les
+       autres balises deviennent des sauts de ligne, liens « texte (URL) »,
+       entités décodées, blancs compactés. Un constat (`constats/`) sort par
+       sa fiche. */ -}}
+{{- $vues := dict "synthese" "synthese" "parcours" "parcours" "plan" "plan"
+     "annexes/methode" "methode" "annexes/declaration" "declaration" "annexes/non-publies" "non-publies" -}}
+{{- $vue := index $vues (strings.Trim .Path "/") | default "" -}}
+{{- if eq .Section "constats" }}{{ $vue = "fiche" }}{{ end -}}
+{{- /* HTML de la page, par la même logique que rapport/single.html. */ -}}
+{{- $html := "" -}}
+{{- if eq $vue "fiche" }}
+{{- $html = partial "rapport/fiche.html" . -}}
+{{- else if $vue }}
+{{- $html = printf "<h1>%s</h1> %s %s" .Title (partial "lowdit/region.html" (dict "name" "ouverture" "page" .)) (partial (printf "rapport/%s.html" $vue) .) -}}
+{{- else if .Content }}
+{{- $html = printf "<h1>%s</h1> %s" .Title .Content -}}
+{{- end -}}
+{{- /* Sommaire des chapitres (comme _default/single.html). */ -}}
+{{- $toc := "" -}}
+{{- with .Pages.ByWeight }}{{ range . }}{{ $toc = printf "%s\n- %s" $toc .LinkTitle }}{{ end }}{{ end -}}
+{{- /* Liens « texte (URL) ». */ -}}
+{{- $txt := replaceRE `(?s)<a href="([^"]*)"[^>]*>(.*?)</a>` "$2 ($1)" $html -}}
+{{- /* Terme de définition : « Terme : valeur ». Cellules de tableau jointes
+       par « | », lignes de tableau terminées. */ -}}
+{{- $txt = replaceRE `(?s)</dt>s*<dd[^>]*>` " : " $txt -}}
+{{- $txt = replaceRE `(?s)<dd[^>]*>` "" $txt -}}
+{{- $txt = replaceRE `(?s)</t[dh]>\s*<t[dh][^>]*>` " | " $txt -}}
+{{- $txt = replaceRE `(?s)</tr>` "\n" $txt -}}
+{{- /* Toute autre balise devient un saut de ligne ; le texte reste. */ -}}
+{{- $txt = replaceRE `(?s)<[^>]+>` "\n" $txt -}}
+{{- $txt = htmlUnescape $txt -}}
+{{- $txt = htmlUnescape $txt -}}
+{{- $txt = replaceRE `\r` "" $txt -}}
+{{- $txt = replaceRE `\n[ \t]+` "\n" $txt -}}
+{{- $txt = replaceRE `[ \t]{2,}` " " $txt -}}
+{{- $txt = replaceRE `\n{3,}` "\n\n" $txt -}}
+{{- $txt = strings.TrimSpace $txt -}}
+{{- $out := "" -}}
+{{- with .Description }}{{ $out = printf "%s\n" (strings.TrimSpace (plainify .)) }}{{ end -}}
+{{- with $toc }}{{ $out = printf "%sSommaire :%s\n" $out . }}{{ end -}}
+{{- $out = printf "%s%s" $out $txt -}}
+{{- /* html/template ré-échapperait le texte à la sortie : marqué sûr, le
+       fichier .txt doit rester du texte. */ -}}
+{{- $out | safeHTML }}

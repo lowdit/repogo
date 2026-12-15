@@ -12,7 +12,7 @@
   unsafe = true
 
 [outputs]
-  page = ["HTML", "print", "abstract"]
+  page = ["HTML", "print", "abstract", "plain"]
 
 [outputFormats.print]
   baseName = "print"
@@ -27,6 +27,13 @@
   notAlternative = false
   permalinkable = true
   isHTML = true
+
+[outputFormats.plain]
+  baseName = "plain"
+  mediaType = "text/plain"
+  notAlternative = false
+  permalinkable = true
+  isPlainText = true
 
 # Modèle servi par repogo (le rapport, seul de la v1) : data/lowdit/modules/repogo.yaml.
 

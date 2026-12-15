@@ -1,0 +1,3 @@
+Version web : {{ with .OutputFormats.Get "html" }}{{ .Permalink }}{{ end }}
+{{ partial "plain/texte.html" . }}
+DEB={{ htmlUnescape "l&#39;audit &amp; c" }}
