@@ -15,7 +15,6 @@
 .rapport-sommaire__titre {
   margin: 0 0 var(--lowdit-space-2);
   font-size: var(--lowdit-type-sm);
-  letter-spacing: var(--lowdit-tracking-label);
   text-transform: uppercase;
 }
 
