@@ -25,7 +25,7 @@ Le dispositif couvre un périmètre de 11 services numériques répartis sur 4 p
 
 ## Architecture du dispositif
 
-{{< mermaid >}}
+```mermaid
 flowchart LR
   A[Sources de code] --> B[Intégration continue]
   B --> C[Scanner automatisé]
@@ -36,7 +36,7 @@ flowchart LR
   G --> H[Tableau de bord]
   H --> I[Équipes projet]
   H --> J[Pilotage qualité]
-{{< /mermaid >}}
+```
 
 Le flux part de l'intégration continue, enrichi par l'audit expert et les tests utilisateurs, puis converge vers une base d'anomalies unique dont découle le tableau de bord partagé.
 
